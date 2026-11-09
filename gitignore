@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Credenciales y variables privadas
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Archivos temporales
+tmp/
+temp/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Archivos de configuración local
+.vscode/
+.idea/
