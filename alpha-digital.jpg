@@ -1,0 +1,26 @@
+<!-- SPONSOR ALPHA DIGITAL -->
+<section class="alpha-sponsor">
+
+  <img
+    src="alpha-digital.jpg"
+    alt="Alpha Digital"
+    class="alpha-banner"
+  >
+
+  <h3>Impulsado por Alpha Digital</h3>
+
+  <p>
+    Tecnología, inteligencia artificial,
+    automatización y ciberseguridad empresarial.
+  </p>
+
+  <a
+    href="https://wa.me/5493884967704?text=Hola%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20Alpha%20Digital"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="alpha-contact"
+  >
+    Contactar con Alpha Digital
+  </a>
+
+</section>
