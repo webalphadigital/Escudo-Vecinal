@@ -122,6 +122,15 @@ header{flex-wrap:wrap}
 .res.medio{border-left-color:#57B9CB}
 .cert{border-color:var(--brand)}
 @media(prefers-color-scheme:dark){:root{color-scheme:light}}
+/* ALPHA DIGITAL */
+.alpha-sponsor{text-align:center;padding:35px 20px;margin:35px auto;max-width:950px;background:#0B1120;border-radius:24px;border:1px solid rgba(0,229,255,.18)}
+.alpha-banner{width:100%;max-width:900px;display:block;margin:0 auto 25px;border-radius:20px;box-shadow:0 20px 60px rgba(0,229,255,.18)}
+.alpha-sponsor h3,.alpha-sponsor p{transition:color .3s ease}
+.alpha-sponsor h3{color:#00E5FF}
+.alpha-sponsor p{color:#CBD5E1}
+.alpha-sponsor h3:hover,.alpha-sponsor p:hover{color:#A78BFA}
+.alpha-contact{display:inline-block;margin-top:15px;padding:13px 25px;border-radius:12px;background:linear-gradient(135deg,#0891B2,#6366F1);color:white;text-decoration:none;font-weight:700;transition:all .3s ease}
+.alpha-contact:hover{background:linear-gradient(135deg,#6366F1,#00E5FF);color:#0B1120;transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -227,6 +236,7 @@ header{flex-wrap:wrap}
 </main>
 </div>
 
+<section id="alpha-sponsor" class="alpha-sponsor"><img class="alpha-banner" src="assets/alpha.png" alt="Alpha Digital"><h3>Una iniciativa impulsada por Alpha Digital</h3><p>Inteligencia artificial &#183; Automatizaci&#243;n &#183; Marketing digital &#183; Ciberseguridad empresarial</p><a class="alpha-contact" href="https://wa.me/5493884967704?text=Hola%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20Alpha%20Digital" target="_blank" rel="noopener noreferrer">Contactar con Alpha Digital</a></section>
 <script>
 var API="https://escudo-vecinal-backend-v8lw.onrender.com/api";
 var $=function(i){return document.getElementById(i)};
@@ -418,3 +428,5 @@ if(/[?&]verified=(1|true)/.test(location.search)){showView("auth");authScreen("l
 </script>
 </body>
 </html>
+
+
