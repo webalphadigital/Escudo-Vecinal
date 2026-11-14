@@ -1,0 +1,109 @@
+{
+  "id": "identidad_digital",
+  "title": "Protección de identidad y cuentas digitales",
+  "icon": "🔐",
+  "tips": [
+    {
+      "title": "1. Protegé tu identidad digital",
+      "content": "La identidad digital está formada por la información que permite reconocerte en internet: nombre, fotografías, número de teléfono, correo electrónico, documentos, perfiles, actividad y datos personales. Los delincuentes pueden utilizar esta información para hacerse pasar por vos, engañar a tus contactos, abrir cuentas fraudulentas o intentar acceder a tus servicios.",
+      "details": [
+        "No publiques fotografías de tu DNI, tarjetas, credenciales, comprobantes con datos sensibles ni documentos que permitan conocer información privada.",
+        "Antes de compartir una fotografía o captura de pantalla, revisá si aparecen nombres completos, direcciones, teléfonos, números de operación o códigos.",
+        "Configurá la privacidad de tus redes sociales para limitar quién puede ver tus publicaciones, fotografías y lista de contactos.",
+        "Desconfiá de personas que solicitan datos personales con excusas como verificar tu identidad, entregarte un premio o desbloquear una cuenta.",
+        "Recordá que una persona puede utilizar información pública sobre vos para construir un engaño que parezca legítimo."
+      ]
+    },
+    {
+      "title": "2. Utilizá contraseñas diferentes y seguras",
+      "content": "Reutilizar una misma contraseña en varias cuentas representa un riesgo importante. Si un servicio sufre una filtración y tu contraseña queda expuesta, los delincuentes pueden intentar utilizarla para ingresar a tu correo, redes sociales, billeteras virtuales y otros servicios. Este método se conoce como reutilización de credenciales o credential stuffing.",
+      "details": [
+        "Creá una contraseña diferente para cada cuenta importante, especialmente correo electrónico, bancos, billeteras virtuales y redes sociales.",
+        "Utilizá contraseñas largas, preferentemente frases difíciles de adivinar y que no contengan información pública sobre vos.",
+        "Evitá fechas de nacimiento, nombres de familiares, números de documento, equipos de fútbol o secuencias simples.",
+        "No utilices pequeñas variaciones de una misma contraseña para diferentes servicios.",
+        "Considerá utilizar un administrador de contraseñas confiable para generar y almacenar claves únicas.",
+        "Si sospechás que una contraseña fue expuesta, cambiala inmediatamente y revisá si la habías utilizado en otros servicios."
+      ]
+    },
+    {
+      "title": "3. Activá la verificación en dos pasos (2FA)",
+      "content": "La verificación en dos pasos agrega una segunda barrera de protección. Además de la contraseña, el servicio solicita una segunda prueba de identidad. Esto dificulta que otra persona ingrese a tu cuenta incluso si consiguió conocer tu contraseña.",
+      "details": [
+        "Cuando esté disponible, preferí una aplicación autenticadora o una llave de seguridad compatible con el servicio.",
+        "La verificación mediante SMS puede ser útil, pero puede resultar vulnerable ante la duplicación o transferencia fraudulenta de una línea telefónica.",
+        "Nunca compartas códigos de verificación con personas que te contacten por teléfono, WhatsApp, correo o redes sociales.",
+        "Ningún supuesto empleado de soporte necesita que le dictes un código de acceso para proteger tu cuenta.",
+        "Guardá los códigos de recuperación en un lugar seguro y separado del dispositivo que utilizás habitualmente.",
+        "Activá la verificación en dos pasos especialmente en tu correo electrónico, redes sociales y servicios financieros."
+      ]
+    },
+    {
+      "title": "4. Protegé tu correo electrónico principal",
+      "content": "El correo electrónico principal es una de las cuentas más importantes de tu identidad digital. Muchos servicios lo utilizan para enviar enlaces de recuperación, restablecer contraseñas y confirmar operaciones. Si alguien consigue controlar tu correo, puede intentar tomar el control de otras cuentas vinculadas.",
+      "details": [
+        "Utilizá una contraseña única y robusta para tu correo electrónico.",
+        "Activá la verificación en dos pasos y mantené actualizadas las opciones de recuperación.",
+        "Revisá periódicamente los dispositivos, sesiones y ubicaciones de acceso que aparecen en la configuración de seguridad.",
+        "Prestá atención a notificaciones sobre cambios de contraseña, solicitudes de recuperación o nuevos dispositivos conectados.",
+        "Revisá si existen reglas de reenvío automático, filtros o direcciones de recuperación que no reconocés.",
+        "No abras enlaces de recuperación recibidos inesperadamente. Ingresá directamente desde la aplicación o página oficial del proveedor."
+      ]
+    },
+    {
+      "title": "5. Reconocé los intentos de robo de cuentas",
+      "content": "Los delincuentes pueden intentar tomar el control de una cuenta mediante engaños, páginas falsas, mensajes de urgencia, aplicaciones maliciosas o códigos de recuperación. En muchos casos no necesitan vulnerar técnicamente el servicio: buscan convencer a la víctima para que entregue voluntariamente sus credenciales.",
+      "details": [
+        "Desconfiá de mensajes que anuncian que tu cuenta será eliminada, suspendida o bloqueada si no actuás inmediatamente.",
+        "Verificá cuidadosamente la dirección de las páginas donde ingresás tus datos. Un sitio puede imitar el diseño de un servicio legítimo y utilizar un dominio diferente.",
+        "No ingreses contraseñas desde enlaces enviados por desconocidos o contactos cuyo comportamiento resulte extraño.",
+        "Nunca compartas códigos de acceso, códigos de recuperación, claves temporales ni capturas de pantalla que los contengan.",
+        "Si recibís una notificación de inicio de sesión que no reconocés, ingresá al servicio desde su aplicación o sitio oficial y revisá la actividad de seguridad.",
+        "Si un conocido te solicita ayuda urgente desde una cuenta que parece ser suya, verificá su identidad por otro medio."
+      ]
+    },
+    {
+      "title": "6. Revisá las sesiones y dispositivos conectados",
+      "content": "Las cuentas digitales suelen permitir consultar qué dispositivos tienen una sesión abierta. Esta función permite detectar accesos desconocidos y cerrar sesiones que ya no utilizás. Una cuenta puede seguir comprometida aunque hayas cambiado la contraseña si no revisás las sesiones y mecanismos de recuperación.",
+      "details": [
+        "Entrá a la sección de seguridad de cada servicio y consultá los dispositivos conectados.",
+        "Cerrá las sesiones que no reconozcas o que correspondan a dispositivos que ya no utilizás.",
+        "Revisá los accesos recientes, las notificaciones de seguridad y los cambios realizados en la cuenta.",
+        "Comprobá que el correo y el teléfono de recuperación sigan siendo tuyos.",
+        "Eliminá aplicaciones conectadas que no reconozcas o que ya no necesites.",
+        "Después de un posible acceso no autorizado, cambiá la contraseña desde un dispositivo confiable y volvé a revisar las sesiones activas."
+      ]
+    },
+    {
+      "title": "7. Qué hacer si perdés el acceso o te roban una cuenta",
+      "content": "Si descubrís que no podés ingresar a una cuenta o que alguien modificó tus datos de acceso, actuá rápidamente. El objetivo es recuperar el control, impedir nuevos accesos y proteger las demás cuentas que puedan estar relacionadas.",
+      "details": [
+        "Ingresá al procedimiento oficial de recuperación del servicio. Escribí la dirección en el navegador o utilizá la aplicación oficial.",
+        "Si todavía tenés acceso, cambiá inmediatamente la contraseña por una nueva y única.",
+        "Cerrá las sesiones y dispositivos desconocidos desde las opciones de seguridad.",
+        "Revisá y corregí el correo electrónico, el teléfono y los métodos de recuperación asociados.",
+        "Si la cuenta comprometida es tu correo principal, protegelo prioritariamente y revisá las demás cuentas que dependen de él.",
+        "Si utilizabas la misma contraseña en otros servicios, cambiala también en cada uno.",
+        "Avisá a tus contactos por otro medio si alguien puede estar utilizando tu identidad para pedir dinero o enviar enlaces fraudulentos.",
+        "Si hay operaciones financieras desconocidas, contactá inmediatamente a la entidad o proveedor por sus canales oficiales y solicitá el bloqueo o la revisión correspondiente.",
+        "Conservá los correos, notificaciones y registros relevantes como evidencia. Si sufriste un delito, considerá realizar la denuncia ante las autoridades competentes."
+      ]
+    },
+    {
+      "title": "8. Hábitos para mantener tus cuentas protegidas",
+      "content": "La seguridad digital no depende de una única herramienta. Se construye mediante hábitos cotidianos que reducen las posibilidades de robo de identidad, acceso no autorizado y pérdida de información.",
+      "details": [
+        "Mantené actualizado el sistema operativo, el navegador y las aplicaciones de tus dispositivos.",
+        "Utilizá bloqueo de pantalla mediante PIN seguro, contraseña o biometría cuando esté disponible.",
+        "No guardes contraseñas ni códigos de recuperación en notas públicas, chats o fotografías sin protección.",
+        "Evitá ingresar a cuentas importantes desde computadoras públicas o dispositivos que no controlás.",
+        "No instales aplicaciones desde enlaces desconocidos ni concedas permisos innecesarios.",
+        "Revisá periódicamente la configuración de privacidad y seguridad de tus cuentas.",
+        "Protegé especialmente el correo principal y los medios de recuperación.",
+        "Ante una solicitud inesperada de información personal, detenete y verificá quién la solicita y para qué la necesita."
+      ]
+    }
+  ],
+  "ref": "Ante cualquier problema, utilizá los canales oficiales de recuperación y soporte de cada servicio. Nunca compartas contraseñas, códigos de verificación ni códigos de recuperación con terceros.",
+  "completed": false
+}
