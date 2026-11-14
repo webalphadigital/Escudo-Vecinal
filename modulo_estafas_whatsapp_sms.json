@@ -1,0 +1,111 @@
+
+{
+  "id": "wapp",
+  "title": "Estafas por WhatsApp y SMS",
+  "icon": "💬",
+  "tips": [
+    {
+      "title": "1. Enlaces falsos de recargas, premios y promociones",
+      "content": "Los delincuentes envían mensajes que prometen recargas gratuitas, descuentos, premios, beneficios exclusivos o regalos. Se hacen pasar por empresas de telefonía, comercios, marcas conocidas o servicios digitales. El objetivo es generar curiosidad y lograr que la persona ingrese a una página falsa donde puede entregar información personal, credenciales o datos financieros.",
+      "details": [
+        "Desconfiá de mensajes que prometen premios inesperados o recargas gratuitas a cambio de completar formularios.",
+        "Revisá cuidadosamente el dominio del enlace: puede imitar el nombre de una empresa con pequeñas modificaciones.",
+        "No ingreses DNI, contraseñas, datos de tarjetas ni códigos recibidos por SMS en páginas desconocidas.",
+        "No reenvíes promociones dudosas a tus contactos: podrías ayudar a difundir una estafa.",
+        "Verificá las promociones desde la aplicación o el sitio oficial de la empresa.",
+        "Si ingresaste información en una página sospechosa, cambiá las credenciales comprometidas y contactá a los servicios afectados."
+      ]
+    },
+    {
+      "title": "2. Mensajes falsos de suspensión de línea",
+      "content": "Una modalidad frecuente consiste en enviar un SMS o WhatsApp que advierte sobre una supuesta suspensión de la línea telefónica por falta de pago, problemas de registro o incumplimiento de requisitos. El mensaje busca generar miedo y urgencia para que la víctima ingrese a un enlace o se comunique con un número controlado por los estafadores.",
+      "details": [
+        "Desconfiá de mensajes que amenazan con suspender tu número si no actuás inmediatamente.",
+        "No ingreses a enlaces para supuestamente validar o reactivar tu línea.",
+        "No compartas códigos de verificación recibidos por SMS o llamadas.",
+        "Consultá el estado de tu servicio desde la aplicación, sitio web o atención oficial de tu empresa telefónica.",
+        "No llames a números desconocidos incluidos en mensajes sospechosos.",
+        "Recordá que el nombre o logotipo de una empresa en un mensaje no demuestra que sea auténtico."
+      ]
+    },
+    {
+      "title": "3. Robo de cuentas de WhatsApp mediante códigos de verificación",
+      "content": "Cuando alguien intenta registrar tu número de teléfono en otro dispositivo, WhatsApp puede enviarte un código de verificación. Los estafadores intentan conseguir ese código mediante engaños: pueden hacerse pasar por un familiar, soporte técnico, una empresa o incluso afirmar que el código llegó por error. Si lo entregás, podrían registrar tu cuenta en otro dispositivo.",
+      "details": [
+        "Nunca compartas el código de registro de seis dígitos de WhatsApp.",
+        "Desconfiá de quien te pide un código alegando que lo recibió por error.",
+        "No entregues códigos a supuestos representantes de soporte técnico.",
+        "Si recibís un código que no solicitaste, no lo compartas ni respondas a desconocidos.",
+        "Si aparece una notificación de intento de registro, mantené la calma y no sigas instrucciones de terceros.",
+        "Si perdés el acceso, intentá registrar nuevamente tu número mediante el procedimiento oficial de WhatsApp."
+      ]
+    },
+    {
+      "title": "4. Verificación en dos pasos de WhatsApp",
+      "content": "La verificación en dos pasos agrega una capa adicional de protección a tu cuenta. Además del código de registro enviado al teléfono, se requiere un PIN personal. Esto dificulta que otra persona registre tu número aunque haya conseguido el código de verificación.",
+      "details": [
+        "Abrí WhatsApp y entrá en Ajustes o Configuración.",
+        "Seleccioná Cuenta y luego Verificación en dos pasos.",
+        "Elegí Activar y configurá un PIN que no sea fácil de adivinar.",
+        "Agregá un correo electrónico de recuperación al que solamente vos tengas acceso.",
+        "No compartas el PIN con nadie, aunque se presente como personal de soporte.",
+        "Revisá periódicamente los dispositivos vinculados y cerrá las sesiones que no reconozcas.",
+        "Mantené WhatsApp actualizado para disponer de sus funciones de seguridad."
+      ]
+    },
+    {
+      "title": "5. SIM swap: duplicación o transferencia fraudulenta de tu línea",
+      "content": "El SIM swap es una modalidad de fraude en la que un delincuente consigue que la empresa telefónica transfiera tu número a una tarjeta SIM o eSIM que controla. De esta manera puede recibir llamadas y mensajes destinados a tu línea, incluidos algunos códigos de recuperación de cuentas. Para lograrlo puede utilizar datos personales obtenidos mediante engaños, filtraciones o suplantación de identidad.",
+      "details": [
+        "Una señal de alerta puede ser la pérdida repentina de señal sin una explicación conocida.",
+        "También pueden aparecer avisos de cambios de SIM, portabilidad o recuperación de cuentas que no solicitaste.",
+        "La pérdida de señal no confirma por sí sola un SIM swap: también puede deberse a problemas técnicos o de cobertura.",
+        "Si sospechás una duplicación, contactá a tu empresa telefónica desde otro teléfono o canal oficial.",
+        "Solicitá que revisen cambios recientes de SIM, eSIM o portabilidad que no hayas autorizado.",
+        "Pedí el bloqueo de la operación fraudulenta y la recuperación de tu número.",
+        "Contactá a tu banco y protegé las cuentas que utilizan tu número para recuperar accesos."
+      ]
+    },
+    {
+      "title": "6. Suplantación de identidad de familiares y contactos",
+      "content": "Los estafadores pueden crear una cuenta utilizando la fotografía y el nombre de un familiar o amigo, o tomar el control de una cuenta auténtica. Después envían mensajes solicitando dinero, transferencias urgentes, códigos de verificación o ayuda económica. Aprovechan la confianza que existe entre las personas para evitar que la víctima compruebe la identidad del remitente.",
+      "details": [
+        "Desconfiá de pedidos inesperados de dinero, especialmente cuando incluyen urgencia o secreto.",
+        "No transfieras dinero solamente porque reconocés la fotografía o el nombre del contacto.",
+        "Llamá al número que ya tenías guardado o verificá la solicitud por otro medio independiente.",
+        "No compartas códigos de verificación aunque el mensaje parezca provenir de un familiar.",
+        "Avisá al verdadero titular si detectás una cuenta falsa o comprometida.",
+        "Si alguien está utilizando tu identidad, advertí a tus contactos y conservá las pruebas."
+      ]
+    },
+    {
+      "title": "7. Qué hacer si perdés el acceso a WhatsApp o sospechás un SIM swap",
+      "content": "Si alguien tomó el control de tu cuenta o de tu número, es importante actuar rápidamente para evitar que utilice tu identidad para engañar a otras personas o intentar acceder a otros servicios.",
+      "details": [
+        "Si todavía controlás tu número, intentá registrar nuevamente WhatsApp con tu número y el código recibido por SMS o llamada, sin compartirlo con terceros.",
+        "Contactá a tu empresa telefónica desde un canal oficial si perdiste señal o sospechás una transferencia no autorizada de la línea.",
+        "Avisá a familiares, amigos y contactos que podrían recibir mensajes fraudulentos desde tu cuenta.",
+        "Revisá los dispositivos vinculados cuando recuperes el acceso y cerrá las sesiones desconocidas.",
+        "Contactá al soporte oficial de WhatsApp si no podés recuperar la cuenta.",
+        "Si también se comprometieron datos bancarios o medios de pago, contactá inmediatamente a las entidades correspondientes.",
+        "Conservá capturas, números, horarios y mensajes como evidencia."
+      ]
+    },
+    {
+      "title": "8. Hábitos para proteger WhatsApp y tu número telefónico",
+      "content": "Tu número de teléfono puede funcionar como medio de recuperación de muchas cuentas digitales. Protegerlo es importante para evitar que un atacante lo utilice para hacerse pasar por vos o intentar acceder a otros servicios.",
+      "details": [
+        "Activá la verificación en dos pasos de WhatsApp y agregá un correo de recuperación seguro.",
+        "Configurá la privacidad de tu foto, información, estados y última conexión.",
+        "No publiques innecesariamente tu número de teléfono ni información personal.",
+        "Utilizá contraseñas robustas y diferentes en tus cuentas digitales.",
+        "Preferí aplicaciones de autenticación o llaves de seguridad cuando estén disponibles, en lugar de depender únicamente de SMS.",
+        "Mantené actualizado el sistema operativo y las aplicaciones.",
+        "No instales aplicaciones recibidas mediante enlaces de desconocidos.",
+        "Consultá con tu empresa telefónica qué medidas ofrece para proteger tu línea frente a cambios de SIM o portabilidad no autorizados."
+      ]
+    }
+  ],
+  "ref": "Para verificar mensajes, proteger tu cuenta o recuperar el acceso, utilizá la aplicación y los canales oficiales de WhatsApp y de tu empresa de telefonía. Nunca compartas códigos de verificación ni PIN.",
+  "completed": false
+}
