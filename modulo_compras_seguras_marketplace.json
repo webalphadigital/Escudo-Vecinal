@@ -1,0 +1,110 @@
+
+{
+  "id": "compras",
+  "title": "Compras seguras en Marketplace",
+  "icon": "🛒",
+  "tips": [
+    {
+      "title": "1. Precios demasiado bajos y ofertas engañosas",
+      "content": "Los estafadores publican productos a precios muy inferiores al valor habitual para atraer compradores rápidamente. Pueden utilizar fotografías de publicaciones legítimas, imágenes tomadas de otros vendedores o descripciones que prometen oportunidades únicas. Cuando la persona consulta, el supuesto vendedor afirma que hay muchos interesados y que debe reservar el producto inmediatamente.",
+      "details": [
+        "Compará el precio con otras publicaciones del mismo producto y características.",
+        "Desconfiá de descuentos exagerados sin una explicación razonable.",
+        "No tomes la decisión únicamente por la presión de una supuesta oferta por tiempo limitado.",
+        "Solicitá fotografías actuales del producto desde distintos ángulos.",
+        "Pedí información concreta sobre el estado, funcionamiento, accesorios y condiciones de entrega.",
+        "Si el vendedor evita responder preguntas o insiste en cobrar rápidamente, reconsiderá la operación."
+      ]
+    },
+    {
+      "title": "2. Señas anticipadas y reservas falsas",
+      "content": "Una modalidad frecuente consiste en exigir una seña para reservar un producto. El vendedor puede afirmar que tiene otros compradores interesados, que está por cerrar el negocio o que necesita recibir dinero para garantizar la entrega. Después de recibir la transferencia, puede desaparecer, bloquear al comprador o inventar nuevos gastos.",
+      "details": [
+        "Desconfiá de quien exige una transferencia urgente para reservar un producto que todavía no verificaste.",
+        "No envíes dinero solamente porque el vendedor promete que guardará el artículo.",
+        "Una captura de DNI, una fotografía o un perfil con antigüedad no garantizan que la persona sea confiable.",
+        "Solicitá verificar el producto y las condiciones de la operación antes de pagar.",
+        "No realices pagos adicionales por supuestos seguros, liberaciones o gastos inesperados.",
+        "Si ya transferiste dinero y sospechás una estafa, contactá inmediatamente a tu banco o proveedor de pago y conservá las pruebas."
+      ]
+    },
+    {
+      "title": "3. Perfiles falsos y vendedores que suplantan identidades",
+      "content": "Los delincuentes pueden crear perfiles falsos utilizando fotografías de otras personas, nombres comerciales o identidades de vendedores legítimos. También pueden tomar el control de cuentas reales para aprovechar su historial y la confianza que generan. Un perfil aparentemente antiguo o con muchas publicaciones no demuestra por sí solo que una operación sea segura.",
+      "details": [
+        "Observá la antigüedad del perfil, sus publicaciones y la coherencia de la información.",
+        "Desconfiá de perfiles que ofrecen muchos productos costosos a precios inusualmente bajos.",
+        "Buscá señales de fotografías repetidas o imágenes que parecen tomadas de otros anuncios.",
+        "No compartas códigos de verificación para confirmar una supuesta reserva o compra.",
+        "No abandones la plataforma para continuar una operación si el cambio de canal genera presión o elimina protecciones disponibles.",
+        "Si sospechás de una identidad suplantada, evitá la operación y reportá el perfil en la plataforma."
+      ]
+    },
+    {
+      "title": "4. Comprobantes de pago falsos y transferencias no acreditadas",
+      "content": "El supuesto comprador puede enviar una captura de pantalla, un comprobante editado o una notificación falsa para demostrar que pagó. También puede afirmar que la transferencia está demorada y pedir que entregues el producto mientras se acredita. En otros casos muestra una operación pendiente que nunca llega a completarse.",
+      "details": [
+        "No entregues el producto basándote únicamente en una captura o comprobante enviado por el comprador.",
+        "Ingresá a tu propia aplicación bancaria o billetera virtual y verificá que el dinero esté efectivamente acreditado.",
+        "Comprobá el importe, la fecha y los datos de la operación.",
+        "No confundas una transferencia pendiente con dinero disponible en tu cuenta.",
+        "No compartas claves, tokens ni códigos para supuestamente recibir un pago.",
+        "Si el comprador te apura para entregar el producto antes de verificar el dinero, suspendé la operación."
+      ]
+    },
+    {
+      "title": "5. Falsos intermediarios y servicios de envío",
+      "content": "Algunos estafadores se presentan como intermediarios, empresas de transporte o representantes de servicios de compra protegida. Pueden enviar enlaces falsos para cobrar supuestos gastos de envío, seguros, verificaciones o liberaciones de dinero. También pueden afirmar que un pago está retenido y que el vendedor debe abonar un importe para recibirlo.",
+      "details": [
+        "Verificá directamente con la empresa de transporte si el servicio y el seguimiento existen.",
+        "No ingreses datos bancarios en enlaces enviados por desconocidos.",
+        "Desconfiá de quien exige pagos adicionales para liberar una transferencia que supuestamente recibiste.",
+        "No compartas códigos de seguridad ni información de tarjetas para recibir dinero.",
+        "Consultá las condiciones reales de cualquier sistema de pago o protección desde la plataforma oficial.",
+        "No aceptes intermediarios desconocidos que aparecen durante la negociación sin que los hayas solicitado."
+      ]
+    },
+    {
+      "title": "6. Entregas seguras y revisión del producto",
+      "content": "Cuando la operación se concreta en persona, el comprador y el vendedor deben tomar precauciones para evitar robos, engaños o conflictos. El encuentro debe permitir verificar la identidad comercial del producto, su estado y las condiciones acordadas. No es recomendable aceptar cambios de último momento que generen riesgos.",
+      "details": [
+        "Elegí un lugar público, iluminado y concurrido para concretar la operación.",
+        "Si es posible, acudí acompañado y evitá encuentros en domicilios desconocidos o lugares aislados.",
+        "Revisá el producto antes de pagar o entregarlo.",
+        "En celulares y dispositivos electrónicos, comprobá su funcionamiento, estado físico y accesorios.",
+        "Verificá que el número de serie o identificación del producto coincida con la documentación disponible cuando corresponda.",
+        "No permitas que te apuren para omitir la revisión.",
+        "Si las condiciones cambian inesperadamente o te sentís inseguro, cancelá el encuentro."
+      ]
+    },
+    {
+      "title": "7. Qué hacer si sufriste una estafa en Marketplace",
+      "content": "Si transferiste dinero, entregaste un producto o compartiste información personal y sospechás que fuiste víctima de una estafa, es importante actuar rápidamente. La conservación de pruebas permite respaldar el reclamo ante la entidad financiera, la plataforma y las autoridades.",
+      "details": [
+        "Contactá inmediatamente al banco o billetera desde donde realizaste el pago y explicá lo sucedido.",
+        "Solicitá el registro del reclamo y consultá si existe alguna posibilidad de detener o investigar la operación.",
+        "Conservá capturas de la publicación, conversaciones, perfil, comprobantes y datos de la operación.",
+        "Guardá el enlace de la publicación y cualquier dato de contacto del vendedor o comprador.",
+        "Reportá el perfil y la publicación mediante los mecanismos oficiales de la plataforma.",
+        "Realizá la denuncia ante las autoridades correspondientes.",
+        "No pagues a supuestos gestores que prometen recuperar el dinero a cambio de una comisión anticipada."
+      ]
+    },
+    {
+      "title": "8. Hábitos para comprar y vender con mayor seguridad",
+      "content": "Las compras entre particulares requieren atención porque no siempre existe una empresa intermediaria que garantice la operación. Antes de pagar o entregar un producto, verificá la información, las condiciones y la identidad de la otra parte. La prevención reduce el riesgo de perder dinero o entregar bienes a personas que utilizan engaños.",
+      "details": [
+        "Utilizá los canales oficiales de la plataforma y revisá sus recomendaciones de seguridad.",
+        "Compará precios y características antes de decidir.",
+        "No envíes señas ni anticipos a personas que no pudiste verificar.",
+        "Verificá el dinero acreditado en tu propia cuenta antes de entregar un producto.",
+        "No compartas códigos de autenticación ni claves bancarias durante una compra.",
+        "Guardá los mensajes y los acuerdos importantes de la operación.",
+        "Evitá publicar datos personales, direcciones particulares o información financiera.",
+        "Priorizá encuentros seguros y revisá los productos antes de cerrar el intercambio."
+      ]
+    }
+  ],
+  "ref": "Realizá las operaciones con precaución, verificá los pagos desde tu propia cuenta y utilizá los canales oficiales de la plataforma. Nunca compartas claves ni códigos de seguridad.",
+  "completed": false
+}

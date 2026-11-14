@@ -1,0 +1,111 @@
+
+{
+  "id": "billeteras_qr",
+  "title": "Estafas con billeteras virtuales y QR",
+  "icon": "📲",
+  "tips": [
+    {
+      "title": "1. Robo de cuentas y códigos de verificación",
+      "content": "Los delincuentes intentan tomar el control de billeteras virtuales haciéndose pasar por personal de soporte, seguridad o prevención de fraudes. Pueden comunicarse por teléfono, WhatsApp, SMS o redes sociales y afirmar que existe un problema con la cuenta. Su objetivo es conseguir contraseñas, PIN, códigos temporales o información que permita ingresar a la billetera o autorizar operaciones.",
+      "details": [
+        "Nunca compartas códigos de verificación, contraseñas ni PIN, aunque alguien diga ser del soporte de tu billetera virtual.",
+        "Desconfiá de quien afirma que necesita un código para desbloquear tu cuenta, cancelar una transferencia o proteger tu dinero.",
+        "No ingreses credenciales en enlaces enviados por supuestos representantes de soporte.",
+        "No instales aplicaciones de acceso remoto ni compartas la pantalla por indicación de desconocidos.",
+        "Contactá al proveedor desde la aplicación o el sitio oficial si recibís una comunicación sospechosa.",
+        "Si compartiste un código o una contraseña, solicitá inmediatamente medidas para proteger y recuperar tu cuenta."
+      ]
+    },
+    {
+      "title": "2. Comprobantes falsos y transferencias no acreditadas",
+      "content": "Una modalidad frecuente consiste en mostrar una captura de pantalla o un comprobante que aparenta confirmar un pago. El documento puede estar editado, corresponder a otra operación o mostrar una transferencia pendiente. El estafador busca que entregues un producto o servicio antes de que el dinero esté realmente acreditado.",
+      "details": [
+        "No entregues productos basándote únicamente en una captura o comprobante enviado por otra persona.",
+        "Abrí tu propia billetera virtual y verificá que el dinero figure efectivamente acreditado.",
+        "Comprobá el importe, la fecha y los datos de la operación.",
+        "No confundas una transferencia pendiente con dinero disponible en tu cuenta.",
+        "Desconfiá de quien te apura para entregar un producto mientras afirma que el pago está demorado.",
+        "Si el dinero no aparece acreditado, no cierres la operación hasta verificarla."
+      ]
+    },
+    {
+      "title": "3. Códigos QR falsos o reemplazados",
+      "content": "Los códigos QR permiten realizar pagos, abrir sitios web o acceder a determinados servicios. Los estafadores pueden reemplazar un código legítimo por otro que dirige el dinero a una cuenta diferente o conduce a una página falsa. También pueden colocar códigos adulterados sobre carteles, mostradores, mesas o comprobantes de comercios.",
+      "details": [
+        "Antes de escanear un código QR, verificá que sea el correcto y que pertenezca al comercio o servicio que querés utilizar.",
+        "Antes de confirmar el pago, revisá que el destinatario y el importe coincidan con la operación.",
+        "Desconfiá de códigos impresos sobre etiquetas que parecen cubrir otro QR original.",
+        "No confirmes pagos si la aplicación muestra un destinatario desconocido o datos diferentes a los acordados.",
+        "Si el QR abre una página que solicita contraseñas, PIN o códigos de seguridad, no ingreses esa información.",
+        "Ante cualquier diferencia, cancelá la operación y consultá directamente con el comercio."
+      ]
+    },
+    {
+      "title": "4. Falsos pedidos de dinero y suplantación de contactos",
+      "content": "Los delincuentes pueden utilizar cuentas falsas o cuentas comprometidas para hacerse pasar por familiares, amigos, compañeros o conocidos. Envían mensajes solicitando transferencias urgentes por una emergencia, una deuda o un supuesto problema económico. La presión emocional busca impedir que la víctima compruebe quién está solicitando el dinero.",
+      "details": [
+        "Desconfiá de pedidos inesperados de dinero, incluso si provienen de un contacto conocido.",
+        "Confirmá la identidad de la persona mediante una llamada o un canal independiente.",
+        "No transfieras dinero solamente porque reconocés la fotografía o el nombre del contacto.",
+        "Prestá atención a mensajes que exigen secreto, rapidez o que no permiten verificar la historia.",
+        "No compartas códigos de acceso para supuestamente confirmar una transferencia.",
+        "Si detectás una cuenta comprometida, avisá a la persona por otro medio y advertí a los demás contactos."
+      ]
+    },
+    {
+      "title": "5. Enlaces falsos y supuestos soportes técnicos",
+      "content": "Los estafadores envían enlaces que imitan páginas de billeteras virtuales, servicios de pago o centros de ayuda. Pueden afirmar que tu cuenta está bloqueada, que existe un movimiento sospechoso o que necesitás actualizar tus datos. Cuando ingresás, pueden capturar tus credenciales o solicitar información financiera.",
+      "details": [
+        "No ingreses a enlaces de supuestos soportes técnicos que recibas por mensajes o llamadas.",
+        "No confíes en páginas solamente porque utilizan el logotipo o los colores de una billetera conocida.",
+        "Revisá el dominio y evitá ingresar datos en direcciones desconocidas o con errores.",
+        "Accedé a la ayuda desde la aplicación oficial o escribiendo la dirección del proveedor por tu cuenta.",
+        "No compartas claves, PIN, códigos de verificación ni datos completos de tarjetas.",
+        "Si ingresaste tus credenciales en una página sospechosa, cambialas desde un dispositivo seguro y contactá al proveedor."
+      ]
+    },
+    {
+      "title": "6. Devoluciones falsas y supuestos pagos por error",
+      "content": "Una persona puede afirmar que realizó una transferencia equivocada y solicitar que le devuelvas el dinero. También puede enviar un comprobante falso o pedir que hagas una nueva transferencia a un alias diferente. En otros casos, los delincuentes utilizan pagos de origen dudoso y luego intentan que la víctima envíe dinero por separado.",
+      "details": [
+        "Verificá cualquier ingreso directamente en tu billetera y no solamente mediante comprobantes.",
+        "No devuelvas dinero a una cuenta diferente por indicación de un desconocido.",
+        "No realices una nueva transferencia para resolver un supuesto error sin consultar al proveedor.",
+        "Contactá al servicio de atención oficial y explicá la situación.",
+        "Conservá los datos de la operación, mensajes y comprobantes.",
+        "Gestioná cualquier devolución mediante un procedimiento verificable indicado por el proveedor."
+      ]
+    },
+    {
+      "title": "7. Qué hacer si sufriste una estafa o detectás una operación desconocida",
+      "content": "Si sospechás que alguien ingresó a tu billetera, realizaste una transferencia engañado o detectaste un pago que no reconocés, actuá rápidamente. La comunicación inmediata con el proveedor puede ayudar a proteger el acceso y registrar el reclamo. No existe garantía de recuperar el dinero, pero conservar las pruebas y realizar el reclamo cuanto antes es importante.",
+      "details": [
+        "Contactá al proveedor de la billetera desde la aplicación, sitio web o canal oficial.",
+        "Solicitá el bloqueo preventivo de la cuenta o de los medios de pago comprometidos cuando corresponda.",
+        "Informá las operaciones desconocidas y solicitá un número de reclamo.",
+        "Cambiá tu contraseña y PIN desde un dispositivo seguro.",
+        "Cerrá sesiones o dispositivos que no reconozcas si la plataforma ofrece esa opción.",
+        "Avisá al banco o entidad financiera vinculada si también están comprometidos tus productos bancarios.",
+        "Conservá capturas, conversaciones, comprobantes, fechas, horarios y datos de las operaciones.",
+        "Realizá la denuncia ante las autoridades correspondientes y no pagues a supuestos gestores que prometen recuperar el dinero."
+      ]
+    },
+    {
+      "title": "8. Hábitos para utilizar billeteras virtuales y QR con seguridad",
+      "content": "Las billeteras virtuales permiten pagar, transferir y administrar dinero desde el teléfono. Su uso seguro requiere verificar cada operación y proteger las credenciales. Unos pocos segundos de revisión antes de confirmar un pago pueden evitar pérdidas económicas.",
+      "details": [
+        "Utilizá contraseñas robustas y evitá repetirlas en distintos servicios.",
+        "Activá las medidas de autenticación disponibles en tu billetera.",
+        "Protegé el teléfono con bloqueo de pantalla y mantené actualizado su sistema operativo.",
+        "Activá notificaciones para detectar movimientos y accesos inesperados.",
+        "Antes de pagar con QR, revisá destinatario e importe.",
+        "Antes de entregar un producto, verificá el dinero acreditado en tu propia cuenta.",
+        "Confirmá por otro medio los pedidos inesperados de transferencias.",
+        "No compartas códigos, PIN ni contraseñas con personas que dicen pertenecer al soporte.",
+        "Utilizá exclusivamente los canales oficiales para realizar consultas y reclamos."
+      ]
+    }
+  ],
+  "ref": "Ante cualquier problema, contactá al proveedor de tu billetera virtual desde sus canales oficiales, protegé tus credenciales, conservá las pruebas y realizá el reclamo correspondiente. Nunca compartas códigos de verificación, contraseñas ni PIN.",
+  "completed": false
+}

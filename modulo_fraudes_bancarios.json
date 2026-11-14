@@ -1,0 +1,108 @@
+
+{
+  "id": "banco",
+  "title": "Fraudes bancarios",
+  "icon": "🏦",
+  "tips": [
+    {
+      "title": "1. Suplantación de identidad bancaria",
+      "content": "Los delincuentes se hacen pasar por empleados de bancos, áreas de seguridad, prevención de fraudes o soporte técnico. Pueden utilizar nombres de entidades conocidas, logotipos, fotografías de empleados y números telefónicos que parecen legítimos. En algunos casos conocen datos personales de la víctima, como nombre, DNI o banco con el que opera. Utilizan esa información para generar confianza y hacer creer que tienen acceso a los sistemas bancarios.",
+      "details": [
+        "Te llaman para informarte sobre movimientos que no reconocés.",
+        "Te dicen que alguien está intentando ingresar a tu cuenta.",
+        "Afirman que necesitan validar tu identidad mediante un código.",
+        "Te piden que sigas instrucciones mientras permanecés en la llamada.",
+        "Te solicitan que no cortes la comunicación porque tu dinero estaría en peligro.",
+        "Cortá la comunicación y contactá al banco mediante su aplicación, sitio oficial o teléfono verificado. No utilices los datos proporcionados por quien te contactó."
+      ]
+    },
+    {
+      "title": "2. Robo de claves, token y códigos de seguridad",
+      "content": "Los estafadores buscan obtener los elementos que permiten ingresar a tu cuenta o autorizar operaciones. Pueden iniciar una operación o recuperación de cuenta y convencerte de que necesitás compartir el código recibido para cancelar un supuesto fraude. En realidad, ese código podría estar autorizando una operación o permitiendo recuperar el acceso a una cuenta.",
+      "details": [
+        "Nunca compartas usuario y contraseña del home banking.",
+        "No reveles tokens bancarios, códigos temporales recibidos por SMS o correo, PIN ni códigos de seguridad de tarjetas.",
+        "Desconfiá de quien te pide dictar un código para cancelar una transferencia.",
+        "No ingreses códigos en páginas abiertas desde enlaces enviados por desconocidos.",
+        "Si compartiste información, contactá inmediatamente al banco y solicitá medidas para proteger tus cuentas."
+      ]
+    },
+    {
+      "title": "3. Falsas transferencias y comprobantes adulterados",
+      "content": "El estafador asegura haber realizado una transferencia y muestra una captura de pantalla o comprobante. Puede tratarse de una imagen editada, una operación pendiente o una transferencia que nunca se realizó. Otra modalidad consiste en afirmar que transfirió dinero por error y exigir una devolución inmediata, incluso a una cuenta distinta de la que supuestamente originó el envío.",
+      "details": [
+        "No confíes únicamente en capturas de pantalla o comprobantes enviados por otra persona.",
+        "Verificá los movimientos directamente desde tu aplicación bancaria.",
+        "No devuelvas dinero a una cuenta indicada por un desconocido.",
+        "Desconfiá de quien te apura o amenaza para conseguir una devolución.",
+        "Contactá al banco para gestionar cualquier devolución mediante un procedimiento seguro y verificable.",
+        "Conservá los mensajes, comprobantes y datos de la operación."
+      ]
+    },
+    {
+      "title": "4. Estafas con supuestas cuentas bancarias seguras",
+      "content": "El delincuente asegura que tu cuenta está comprometida y que necesitás transferir tus ahorros a una supuesta cuenta segura, cuenta de resguardo o cuenta temporal. Puede presentarse como empleado bancario, funcionario o especialista en seguridad. La víctima realiza voluntariamente una transferencia creyendo que está protegiendo su dinero.",
+      "details": [
+        "Un supuesto empleado te dice que alguien está vaciando tu cuenta.",
+        "Te indica que transfieras tus ahorros para protegerlos.",
+        "Te proporciona un CBU o alias para realizar la operación.",
+        "Te pide que no consultes con otras personas ni cortes la llamada.",
+        "No transfieras dinero por instrucciones recibidas en una llamada o mensaje.",
+        "Verificá la situación directamente con tu banco mediante un canal oficial."
+      ]
+    },
+    {
+      "title": "5. Enlaces falsos y páginas que imitan bancos",
+      "content": "Los delincuentes crean páginas que imitan la apariencia de una entidad bancaria. Envían enlaces por SMS, correo electrónico, WhatsApp o redes sociales. La víctima ingresa sus datos creyendo que está en el sitio oficial. La información obtenida puede utilizarse para acceder a cuentas o intentar realizar operaciones fraudulentas.",
+      "details": [
+        "Revisá cuidadosamente la dirección web antes de ingresar información.",
+        "Desconfiá de dominios con errores, palabras agregadas o terminaciones extrañas.",
+        "No ingreses desde enlaces que anuncian bloqueos o vencimientos urgentes.",
+        "No compartas claves ni códigos en formularios inesperados.",
+        "Accedé al banco escribiendo su dirección oficial o utilizando su aplicación instalada desde una tienda oficial.",
+        "Si ingresaste tus credenciales en una página sospechosa, contactá al banco inmediatamente."
+      ]
+    },
+    {
+      "title": "6. Aplicaciones de acceso remoto y control del dispositivo",
+      "content": "El supuesto empleado pide instalar una aplicación para ayudarte a solucionar un problema, verificar tu dispositivo o proteger tu cuenta. Algunas herramientas de acceso remoto permiten que otra persona vea la pantalla, controle el dispositivo o acompañe a la víctima mientras opera el home banking.",
+      "details": [
+        "No permitas que desconocidos controlen remotamente tu teléfono o computadora.",
+        "No compartas pantalla mientras realizás operaciones bancarias con alguien que te contactó inesperadamente.",
+        "No ingreses claves mientras otra persona observa o controla tu dispositivo.",
+        "No sigas instrucciones para instalar aplicaciones enviadas por supuestos empleados.",
+        "Si ya instalaste una aplicación por indicación de un desconocido, desconectá el acceso remoto y contactá al banco desde otro dispositivo seguro.",
+        "Revisá las aplicaciones instaladas y eliminá las que no reconozcas, después de proteger tus cuentas."
+      ]
+    },
+    {
+      "title": "7. Qué hacer después de una estafa bancaria",
+      "content": "Si compartiste información, autorizaste una operación o sospechás que alguien accedió a tu cuenta, actuá rápidamente para reducir los daños. No esperes a que aparezcan nuevos movimientos para comunicarte con el banco.",
+      "details": [
+        "Contactá inmediatamente al banco por un canal oficial.",
+        "Solicitá el bloqueo preventivo de los accesos o productos comprometidos.",
+        "Informá las operaciones que no reconocés y solicitá el reclamo correspondiente.",
+        "Cambiá las contraseñas desde un dispositivo seguro.",
+        "Conservá comprobantes, conversaciones, números telefónicos y capturas.",
+        "Realizá la denuncia ante las autoridades correspondientes.",
+        "No borres las evidencias ni continúes interactuando con el estafador."
+      ]
+    },
+    {
+      "title": "8. Hábitos de seguridad bancaria",
+      "content": "La prevención cotidiana reduce las posibilidades de sufrir fraudes. La seguridad bancaria no depende solamente de la tecnología del banco: también requiere hábitos responsables al utilizar dispositivos, aplicaciones y canales digitales.",
+      "details": [
+        "Utilizá contraseñas únicas y robustas para tus servicios financieros.",
+        "Activá las medidas de autenticación disponibles en tu banco.",
+        "Mantené actualizados el teléfono y las aplicaciones.",
+        "Activá las notificaciones de movimientos bancarios.",
+        "Revisá periódicamente las operaciones de tus cuentas.",
+        "Evitá realizar operaciones financieras desde dispositivos públicos o redes desconocidas.",
+        "No compartas información financiera en redes sociales.",
+        "Desconfiá de cualquier comunicación que combine urgencia con pedidos de dinero, claves o códigos."
+      ]
+    }
+  ],
+  "ref": "Ante cualquier duda, contactá a tu banco desde su aplicación, sitio web o teléfono oficial. Nunca uses enlaces ni números enviados por desconocidos.",
+  "completed": false
+}
