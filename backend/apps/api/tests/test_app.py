@@ -14,7 +14,7 @@ def test_health_endpoint_returns_ok():
 
 
 def test_expected_api_routers_are_registered():
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"].keys())
 
     assert "/api/analyze" in paths
     assert "/api/auth/login" in paths
