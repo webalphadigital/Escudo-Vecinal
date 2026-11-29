@@ -31,5 +31,5 @@ Rutas con sesión: enviar `Authorization: Bearer <token>`.
 - `POST /certificate` `{name}` → `{ok:true,issued:true,name,code,tx_hash,explorer_url}` (403 si faltan módulos, 409 si ya emitido)
 
 ## Municipio
-- `GET /municipality/metrics` → `{neighbors,simulations,verifications,certified,detection_rate?,sponsors:[{name,type,module}],modules:[{name,value}],scam_types:[{name,value}],zones:[{zone,topic,action}]}`
-  Los grupos con menos de `K_MIN` personas o eventos no aparecen.
+- `GET /municipality/metrics` (requiere sesión verificada y habilitación institucional activa) devuelve un objeto con `municipality` y, cuando alcanzan el umbral `K_MIN`, `simulations`, `detection_rate` y `verifications`. También puede incluir `sponsors` y `scam_types` agregados por categoría.
+  No devuelve `neighbors`, `certified`, `modules` ni `zones` en la implementación actual. Los grupos por debajo de `K_MIN` se omiten.
