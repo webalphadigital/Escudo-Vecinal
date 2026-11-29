@@ -17,7 +17,7 @@ CORS_ORIGINS = _list(os.environ.get("CORS_ORIGINS", f"{FRONTEND_URL},http://127.
 # Permite previews del proyecto Escudo Vecinal en Vercel sin abrir CORS a cualquier origen.
 CORS_ORIGIN_REGEX = os.environ.get(
     "CORS_ORIGIN_REGEX",
-    r"https://escudo-vecinal(?:-[a-z0-9-]+)?\\.vercel\\.app",
+    r"https://escudo-vecinal(?:-[a-z0-9-]+)?\.vercel\.app",
 )
 
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
