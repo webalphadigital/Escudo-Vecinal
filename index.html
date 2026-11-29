@@ -123,6 +123,9 @@ a{color:var(--blue-600)}
 .sub{color:var(--muted);font-size:17px;margin-top:10px;max-width:60ch}
 .note{font-size:13.5px;color:var(--muted);margin-top:14px}
 .fine{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:16px}
+.privacy-note{padding:12px 14px;border:1px solid #F4D9A0;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink)}
+#vcounter{text-align:right;margin-top:6px;font-variant-numeric:tabular-nums}
+#vcounter.limit{color:var(--warn-ink);font-weight:700}
 .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--blue-100);color:var(--blue-700);white-space:nowrap}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
 .split .copy .sub{margin-top:14px}
@@ -422,7 +425,7 @@ details{margin-top:12px}
   <div class="container hero-grid">
    <div class="hero-copy">
     <span class="eyebrow-pill"><i></i>Prevención digital gratuita · Abierta a todas las personas</span>
-    <h1>App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos. Nada de lo que escribas se guarda.</h1>
+    <h1>App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos.</h1>
     <div class="cta-row">
      <a class="btn lg light" href="#verificador" data-go="verificador">Verificar un mensaje <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
      <a class="btn lg outline-light" href="#modulos" data-go="modulos">Ver los módulos</a>
@@ -478,16 +481,18 @@ details{margin-top:12px}
    <div class="sec-head">
     <span class="eyebrow">Verificador</span>
     <h2>Verificador de mensajes</h2>
-    <p class="sub">Pegá un mensaje, link o situación sospechosa y mirá qué señales de fraude tiene.</p>
+    <p class="sub">Analizá un mensaje, enlace o situación sospechosa para identificar señales de alerta y recibir recomendaciones.</p>
    </div>
    <div class="ver-card">
     <div class="ver-form">
      <label for="vt" class="lbl">Mensaje o situación</label>
-     <textarea id="vt" placeholder="Ej.: Hola, soy del Banco X. Para cancelar un movimiento sospechoso, pasame el código que te enviamos."></textarea>
+     <textarea id="vt" maxlength="3000" aria-describedby="vprivacy vcounter" placeholder="Ej.: Hola, soy del Banco X. Para cancelar un movimiento sospechoso, pasame el código que te enviamos."></textarea>
+     <p class="fine privacy-note" id="vprivacy">Antes de verificar, reemplazá nombres, teléfonos, correos, direcciones, CBU, números de operación y códigos por datos ficticios. No pegues contraseñas, códigos de verificación ni información bancaria.</p>
+     <p class="fine" id="vcounter" aria-live="polite">0 / 3000 caracteres</p>
      <label for="vch" class="lbl">Canal por el que llegó</label>
      <select id="vch" class="field"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="email">Correo electrónico</option><option value="llamada">Llamada</option><option value="otro">Otro</option></select>
      <div class="row-actions"><button class="btn" id="vgo"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg>Verificar</button><button class="btn ghost" id="vex">Usar ejemplo</button></div>
-     <p class="fine">El mensaje se procesa para analizarlo y Escudo Vecinal no lo almacena. Si está habilitado un proveedor externo de IA, el texto puede enviarse a ese proveedor para el análisis. Es una orientación, no una garantía: ante la duda, verificá siempre por los canales oficiales.</p>
+     <p class="fine">Al verificar, el texto se envía al servicio de análisis de Escudo Vecinal. El procesamiento puede involucrar proveedores técnicos externos según la configuración del servicio. No ingreses datos personales ni financieros. El resultado es orientativo, no una garantía de seguridad.</p>
     </div>
     <div class="ver-out"><div id="vres" class="vres" aria-live="polite"></div></div>
    </div>
@@ -521,7 +526,7 @@ details{margin-top:12px}
     <span class="gate-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></span>
     <div>
      <h2>Guardá tu progreso</h2>
-     <p class="sub">Creá tu cuenta gratis para guardar los módulos que completes y obtener tu certificado de Promotora Vecinal.</p>
+     <p class="sub">Creá tu cuenta gratis para guardar los módulos que completes y obtener tu certificado de participación en prevención digital.</p>
     </div>
     <div class="row"><button class="btn" id="gReg">Crear cuenta</button><button class="btn ghost" id="gLog">Iniciar sesión</button></div>
    </div>
@@ -530,7 +535,7 @@ details{margin-top:12px}
   <section class="sec" id="mine" hidden>
    <div class="panel">
     <span class="eyebrow">Tu certificado</span>
-    <h2>Promotora Vecinal de Ciberseguridad</h2>
+    <h2>Participación en Prevención Digital</h2>
     <p class="sub">Completá los 6 módulos para obtener tu certificado.</p>
     <div class="bar" role="progressbar" aria-label="Progreso de módulos" aria-valuemin="0" aria-valuemax="6" id="pbar"><i id="pfill" style="width:0"></i></div>
     <div class="row" style="margin-top:12px"><span id="ptxt"></span></div>
@@ -553,7 +558,7 @@ details{margin-top:12px}
    </div>
   </section>
 
-  <div class="pitch"><p>Escudo Vecinal. App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos. Nada de lo que escribas se guarda.</p></div>
+  <div class="pitch"><p>Escudo Vecinal. App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos.</p></div>
 
   <div class="help"><span class="hi" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><div>Si ya te estafaron, contactá de inmediato a tu banco o proveedor por sus canales oficiales, solicitá el bloqueo de los medios comprometidos y realizá la denuncia ante la autoridad competente de tu jurisdicción. Escudo Vecinal orienta, pero no reemplaza a las autoridades.</div></div>
 
@@ -576,7 +581,7 @@ details{margin-top:12px}
     <h2>Tu progreso, siempre con vos</h2>
     <ul>
      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Guardá los módulos que completes</li>
-     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Obtené tu certificado de Promotora Vecinal</li>
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Obtené tu certificado de participación en prevención digital</li>
      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gratis y abierto a todas las personas</li>
     </ul>
    </aside>
@@ -593,7 +598,7 @@ details{margin-top:12px}
   <div class="panel-head">
    <span class="eyebrow">Panel municipal · <span class="tag" id="mtag">Sin conexión</span></span>
    <h1>Prevención digital en tu municipio, medida sin datos personales</h1>
-   <p class="sub">Solo métricas agregadas y anonimizadas. No guardamos mensajes, DNI, claves ni capturas.</p>
+   <p class="sub">El panel está diseñado para presentar indicadores agregados de prevención. La protección efectiva de los datos también depende de los controles del servicio backend y de su configuración.</p>
   </div>
   <div id="mstatus" class="note" aria-live="polite"></div>
   <div id="mbody"></div>
@@ -748,11 +753,12 @@ function check(){var t=$("vt").value.trim(),r=$("vres");
   r.innerHTML='<div class="err"><p>No pudimos analizar el mensaje. '+esc(e.message)+'.</p></div>'}).then(function(){$("vgo").disabled=false})}
 $("vgo").onclick=check;
 $("vex").onclick=function(){$("vt").value="Hola, soy del Banco X. Detectamos un movimiento sospechoso. Para cancelarlo, pasame el código que te acabamos de enviar.";check()};
+$("vt").addEventListener("input",function(){var n=$("vt").value.length;$("vcounter").textContent=n+" / 3000 caracteres";$("vcounter").classList.toggle("limit",n>=2800)});
 
 /* ---- Certificado ---- */
 function loadCert(){if(!USER)return;var c=$("certBox");api("/certificate").then(renderCert).catch(function(e){c.innerHTML=errHtml(e.message,"cert")})}
 retry.cert=loadCert;
-function certCard(name,code){return'<div class="cert"><div class="cert-in"><svg class="seal-svg" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1478F0"/><stop offset="1" stop-color="#031451"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="url(#cg)"/><path d="M10.5 16.5l4 4 7.5-8.5" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="eyebrow">Certificado</span><h3>Promotora Vecinal de Ciberseguridad</h3><p>Se certifica que</p><div class="name">'+esc(name||"")+'</div><p>completó los módulos de prevención de estafas digitales.</p><p>Formación en prevención de estafas digitales</p>'+(code?'<span class="code">Código: '+esc(code)+'</span>':'')+'</div></div>'}
+function certCard(name,code){return'<div class="cert"><div class="cert-in"><svg class="seal-svg" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1478F0"/><stop offset="1" stop-color="#031451"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="url(#cg)"/><path d="M10.5 16.5l4 4 7.5-8.5" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="eyebrow">Certificado</span><h3>Participación en Prevención Digital</h3><p>Se certifica que</p><div class="name">'+esc(name||"")+'</div><p>completó la formación de prevención de estafas digitales.</p><p>Formación en prevención de estafas digitales</p>'+(code?'<span class="code">Código: '+esc(code)+'</span>':'')+'</div></div>'}
 function renderCert(st){var c=$("certBox");st=st||{};if(st.certificate&&typeof st.certificate==="object")st=Object.assign({},st,st.certificate);
  var issued=!!pick(st,["issued","emitido","has_certificate"])||st.status==="issued",el=!!pick(st,["eligible","can_issue","unlocked","elegible"]);
  if(issued){if(!certIssued){certIssued=true;renderUser()}c.innerHTML=certCard(pick(st,["name","holder"]),pick(st,["code","certificate_id","id"]));return}
