@@ -22,3 +22,30 @@ def test_expected_api_routers_are_registered():
     assert "/api/simulations" in paths
     assert "/api/certificate" in paths
     assert "/api/municipality/metrics" in paths
+
+
+def test_cors_allows_escudo_vecinal_vercel_preview():
+    response = client.options(
+        "/api/health",
+        headers={
+            "Origin": "https://escudo-vecinal-git-monorepo-escudo-vecinal-preview.vercel.app",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == (
+        "https://escudo-vecinal-git-monorepo-escudo-vecinal-preview.vercel.app"
+    )
+
+
+def test_cors_rejects_untrusted_origin():
+    response = client.options(
+        "/api/health",
+        headers={
+            "Origin": "https://example-attacker.com",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert "access-control-allow-origin" not in response.headers
