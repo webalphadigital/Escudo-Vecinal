@@ -1,43 +1,51 @@
 # Backend Escudo Vecinal (FastAPI + Supabase + Resend)
 
-## 1. Supabase
-1. Creá un proyecto en supabase.com.
-2. SQL Editor: pegá y ejecutá `supabase/migrations/001_init.sql`.
-3. Authentication > Providers > Email: activá **Confirm email**.
-4. Authentication > URL Configuration: agregá `https://escudo-vecinal-pi.vercel.app/` (y `https://escudo-vecinal-git-main-fabian-36be.vercel.app/`) en Redirect URLs.
-5. Project Settings > API: copiá `URL`, `anon key` y `service_role key` a tu `.env` (la service role nunca va al frontend).
+Esta carpeta contiene la API del monorepo. Los comandos siguientes se ejecutan desde `backend/apps/api`.
 
-## 2. Resend (emails)
-- Verificación: Supabase > Authentication > SMTP Settings > Enable custom SMTP con
-  host `smtp.resend.com`, puerto `465`, usuario `resend`, contraseña = tu API key de Resend,
-  y un remitente de tu dominio verificado en Resend.
-- Bienvenida: el backend usa `RESEND_API_KEY` y `RESEND_FROM`. Sin dominio verificado, Resend solo entrega a tu propio email.
+## Requisitos
+- Python 3.11 o superior.
+- Proyecto Supabase.
+- Variables de entorno configuradas (ver `.env.example`).
 
-## 3. Correr local
+## Ejecutar localmente
+
+Desde la raíz del repositorio:
+
 ```bash
-cd apps/api
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env      # completar valores
+cd backend/apps/api
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000
 ```
-Docs interactivas: http://localhost:8000/docs · Salud: http://localhost:8000/api/health
 
-## 4. Probar
+- Salud: `http://localhost:8000/api/health`
+- Swagger: `http://localhost:8000/docs`
+
+## Variables de entorno
+
+Copiar el archivo `.env.example` a `.env` y completar los valores. Las credenciales de Supabase y las claves de proveedores solo se configuran en el backend. Nunca incluir `SUPABASE_SERVICE_ROLE_KEY` en el frontend.
+
+## Supabase
+
+Las migraciones se encuentran en `backend/supabase/migrations/`. Antes de aplicar una migración en un proyecto existente, revisar el esquema actual y el historial de migraciones para evitar ejecutar cambios duplicados.
+
+## Pruebas
+
 ```bash
-pytest tests            # pip install pytest
-curl -X POST localhost:8000/api/analyze -H 'Content-Type: application/json' \
-  -d '{"text":"Soy del banco, pasame el código","channel":"whatsapp"}'
+pytest -q
 ```
-Para ver métricas en una demo con pocos datos, poné `K_MIN=1`.
 
-## 5. Monad testnet (opcional)
-`pip install -r requirements-chain.txt` y completá `MONAD_RPC_URL`, `CERT_CONTRACT_ADDRESS`, `ISSUER_PRIVATE_KEY`.
-`services/chain.py` asume una función `registerCertificate(bytes32)`; ajustala al contrato real. Usá una wallet de testnet solo para esto.
+## Render
 
-## 6. Desplegar
-Cualquier servicio con Python (Render, Railway, Fly). Comando: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-Cargá las variables de `.env.example` en el panel del servicio y poné la URL del frontend en `CORS_ORIGINS`.
+- Root Directory: `backend/apps/api`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Health Check Path: `/api/health`
 
-## Reglas de privacidad
-Nunca se guarda ni se loguea el texto de los mensajes. Solo se guardan categoría, riesgo, canal y municipio. Las claves van solo en variables de entorno.
+Configurar las variables del archivo `.env.example` en el panel de Render. No subir el archivo `.env`.
+
+## Integración opcional con blockchain
+
+La dependencia de `requirements-chain.txt` y las variables `MONAD_RPC_URL`, `CERT_CONTRACT_ADDRESS` e `ISSUER_PRIVATE_KEY` solo son necesarias si se habilita el registro on-chain de certificados. Usar únicamente una wallet de prueba hasta completar una revisión específica del contrato.
