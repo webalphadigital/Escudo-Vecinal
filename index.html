@@ -778,21 +778,22 @@ function bars(title,rows){var vals=rows.map(function(r){return r[1]}),mx=Math.ma
  return'<div class="chart"><h3 style="font-size:18px;margin-bottom:6px">'+title+'</h3>'+rows.map(function(r){var w=pc?Math.min(100,r[1]*sc):(mx?r[1]/mx*100:0);
   return'<div class="hbar"><span>'+esc(r[0])+'</span><div class="t"><i style="width:'+w+'%"></i></div><b>'+(pc?Math.round(r[1]*sc)+"%":fmt(r[1]))+'</b></div>'}).join("")+'</div>'}
 function table(title,heads,rows,note){return'<div class="chart"><h3 style="font-size:18px;margin-bottom:8px">'+title+'</h3><div class="scroll"><table><thead><tr>'+heads.map(function(h){return"<th>"+h+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+esc(c)+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></div>'+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
-function loadMetrics(){var b=$("mbody");$("mstatus").textContent="Cargando métricas…";b.innerHTML="";
+function loadMetrics(){var b=$("mbody");$("mstatus").textContent="Cargando indicadores institucionales…";b.innerHTML="";
  api("/municipality/metrics").then(function(d){var m=(d&&d.metrics)||d||{},h="";
-  var K=[["vecinos que usaron la plataforma",["neighbors","vecinos","users","total_users","vecinos_capacitados"]],["detecta una estafa en la simulación",["detection_rate","tasa_deteccion"],1],["promotores certificados",["certified","promotores","certificates","certificates_issued"]],["simulaciones realizadas",["simulations","simulaciones","simulations_done"]],["verificaciones de mensajes",["verifications","verificaciones","analyses"]],["auspiciantes activos",["sponsors","auspiciantes","active_sponsors"]]];
-  var k="";K.forEach(function(r){var v=pick(m,r[1]);if(Array.isArray(v))v=v.length;if(v==null||isNaN(v))return;k+='<div class="kpi"><b>'+(r[2]?Math.round(v<=1?v*100:v)+"%":fmt(v))+'</b><span>'+r[0]+'</span></div>'});
-  if(k)h+='<div class="kpis">'+k+'</div>';
-  [["Módulos completados",["modules","modulos","modules_completed","top_modules"]],["Tipos de estafa más consultados",["scam_types","tipos_estafa","top_scams"]]].forEach(function(r){
-   var rows=arr(pick(m,r[1]),[]).map(function(x){return[pick(x,["name","label","title","type","tipo","module"])||"",Number(pick(x,["value","count","percent","pct","completed","total"]))]}).filter(function(x){return!isNaN(x[1])});
-   if(rows.length)h+=bars(r[0],rows)});
-  var z=arr(pick(m,["zones","zonas","priority_zones"]),[]).map(function(x){return[pick(x,["zone","zona","area"])||"",pick(x,["topic","tema"])||"",pick(x,["action","accion","acción"])||""]});
-  if(z.length)h+=table("Zonas y temas que necesitan más prevención",["Zona","Tema prioritario","Acción sugerida"],z,"Las zonas se agrupan en áreas amplias para que nunca se pueda identificar a una persona.");
-  var sp=pick(m,["sponsors","auspiciantes","sponsors_list"]);
-  if(Array.isArray(sp)&&sp.length&&typeof sp[0]==="object")h+=table("Auspiciantes y licencias",["Entidad","Tipo de auspicio","Módulo"],sp.map(function(x){return[pick(x,["name","entity","nombre"])||"",pick(x,["type","tipo"])||"",pick(x,["module","modulo"])||""]}),"Los auspicios están separados del contenido educativo. La app no recomienda ningún banco, telecom ni producto.");
-  if(h){b.innerHTML=h;$("mstatus").textContent="";$("mtag").textContent="Datos del servidor"}
-  else{$("mstatus").textContent="El servidor respondió, pero sin métricas que el panel reconozca.";b.innerHTML='<details><summary>Ver respuesta del servidor</summary><pre>'+esc(JSON.stringify(d,null,2))+'</pre></details>'}
- }).catch(function(e){$("mstatus").textContent="";$("mtag").textContent="Sin conexión";b.innerHTML=errHtml("No pudimos cargar las métricas. "+e.message+".","metrics")})}
+  var kpis=[
+   ["Simulaciones realizadas",m.simulations],
+   ["Verificaciones de mensajes",m.verifications]
+  ];
+  if(m.detection_rate!=null)kpis.push(["Aciertos en simulaciones",m.detection_rate+"%"]);
+  kpis.forEach(function(r){if(r[1]==null)return;h+='<div class="kpi"><b>'+esc(typeof r[1]==="number"?fmt(r[1]):r[1])+'</b><span>'+esc(r[0])+'</span></div>'});
+  if(h)h='<div class="kpis">'+h+'</div>';
+  var scams=arr(m.scam_types,[]).map(function(x){return[pick(x,["name","label"])||"",Number(x.value)]}).filter(function(x){return x[0]&&!isNaN(x[1])});
+  if(scams.length)h+=bars("Tipos de estafa más consultados",scams,true);
+  var sp=m.sponsors;
+  if(Array.isArray(sp)&&sp.length)h+=table("Auspiciantes y módulos",["Entidad","Tipo de auspicio","Módulo"],sp.map(function(x){return[pick(x,["name"])||"",pick(x,["type"])||"",pick(x,["module"])||""]}),"Los auspiciantes no intervienen en el análisis de mensajes ni reciben datos personales.");
+  if(h){b.innerHTML=(m.municipality?'<p class="note">Indicadores autorizados para: <strong>'+esc(m.municipality)+'</strong></p>':"")+h;$("mstatus").textContent="";$("mtag").textContent="Datos del servidor"}
+  else{$("mstatus").textContent="Todavía no hay suficientes datos agregados para mostrar indicadores. La privacidad se protege ocultando grupos pequeños.";$("mtag").textContent="Datos protegidos";b.innerHTML=""}
+ }).catch(function(e){$("mtag").textContent="Acceso restringido";if(e.status===403){$("mstatus").textContent="Este panel es exclusivo para administradores institucionales habilitados por Alpha Digital. Tu cuenta puede seguir utilizando las funciones educativas, el verificador y las simulaciones; no tiene asignado acceso al panel municipal."}else if(e.status===401){$("mstatus").textContent="Iniciá sesión con una cuenta institucional autorizada para consultar estos indicadores."}else{$("mstatus").textContent="No pudimos cargar los indicadores. "+e.message+"." ;b.innerHTML=errHtml("Revisá la conexión e intentá nuevamente.","metrics")}})}
 retry.metrics=loadMetrics;
 
 /* ---- Cuenta ---- */
