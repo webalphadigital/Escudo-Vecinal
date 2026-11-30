@@ -25,6 +25,16 @@ class RecoveryOtpIn(BaseModel):
     password: str = Field(min_length=8, max_length=128)
 
 
+class RecoveryRequestIn(BaseModel):
+    email: EmailStr
+    portal: Literal["citizen", "institution"] = "citizen"
+
+
+class RecoveryLinkIn(BaseModel):
+    access_token: str = Field(min_length=20, max_length=4096)
+    password: str = Field(min_length=8, max_length=128)
+
+
 class AnalyzeIn(BaseModel):
     model_config = {"str_strip_whitespace": True}
     text: str = Field(min_length=1, max_length=3000)
