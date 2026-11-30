@@ -404,3 +404,6 @@ details{margin-top:12px}
 .muni-pitch p{color:var(--muted);max-width:70ch;margin-top:12px}
 @media(max-width:760px){.entry-grid,.muni-intro{grid-template-columns:1fr}.entry-card{padding:24px}.hdr{grid-template-columns:1fr auto;gap:12px}.hdr .nav{grid-column:1/-1;justify-self:start;flex-wrap:wrap}.hdr #uarea{grid-column:1/-1;justify-content:flex-start}.hdr>.btn{grid-column:1/-1;justify-self:start}}
 @media print{.site-header,.site-footer,.report-actions,.period-toolbar,.muni-login,.skip{display:none!important}body{background:#fff}.container{width:100%;max-width:none}.chart,.kpi,.comparison-item{break-inside:avoid;box-shadow:none}}
+
+/* Local artwork integrated into the learning experience */
+.mod-media{background:#eaf3ff}.mod-art{display:block;width:100%;height:100%;object-fit:cover}.lesson-img{width:84px;height:66px;flex:0 0 auto;object-fit:cover;border-radius:14px;background:#eaf3ff}.lesson-photo-empty{display:none}
