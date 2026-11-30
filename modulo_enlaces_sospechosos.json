@@ -1,0 +1,55 @@
+{
+  "id": "enlaces_sospechosos",
+  "title": "Enlaces sospechosos",
+  "icon": "🔗",
+  "tips": [
+    {
+      "title": "1. Mirá el dominio antes de abrir",
+      "content": "Un enlace puede imitar el nombre de una marca mediante cambios pequeños, palabras agregadas, guiones o extensiones poco habituales. El texto visible del enlace no siempre coincide con el destino real.",
+      "details": [
+        "Revisá el dominio completo antes de ingresar información.",
+        "Prestá atención a errores ortográficos y palabras agregadas al nombre de una marca.",
+        "Desconfiá de direcciones acortadas o que no esperabas recibir."
+      ]
+    },
+    {
+      "title": "2. Cuidado con avisos de paquetes y entregas",
+      "content": "Mensajes sobre paquetes retenidos, entregas fallidas o cargos pendientes pueden conducir a páginas falsas que solicitan datos personales o pagos.",
+      "details": [
+        "No pagues cargos desde un enlace inesperado.",
+        "Consultá el seguimiento desde la web oficial del correo o comercio, escribiendo la dirección por tu cuenta.",
+        "No ingreses datos de tarjetas o claves para liberar una entrega desde una página no verificada."
+      ]
+    },
+    {
+      "title": "3. No confíes en mensajes urgentes",
+      "content": "Los enlaces sospechosos suelen acompañarse de amenazas de bloqueo, vencimientos o beneficios que desaparecen rápidamente.",
+      "details": [
+        "No actúes por presión ni por miedo a perder una cuenta o paquete.",
+        "Verificá el aviso desde la aplicación o el sitio oficial.",
+        "Si no encontrás el aviso en tu cuenta oficial, no continúes desde el enlace recibido."
+      ]
+    },
+    {
+      "title": "4. Evitá descargar archivos o instalar aplicaciones",
+      "content": "Algunos enlaces solicitan descargar archivos, instalar aplicaciones o habilitar permisos que pueden comprometer el dispositivo.",
+      "details": [
+        "No instales aplicaciones fuera de las tiendas o fuentes oficiales.",
+        "No habilites permisos innecesarios ni acceso remoto por indicación de un desconocido.",
+        "Mantené actualizado el sistema operativo y el navegador."
+      ]
+    },
+    {
+      "title": "5. Si ya abriste el enlace",
+      "content": "Abrir un enlace no siempre implica que tu dispositivo esté comprometido, pero si ingresaste datos o descargaste algo conviene actuar.",
+      "details": [
+        "Si escribiste una contraseña, cambiala desde el sitio oficial y revisá sesiones activas.",
+        "Si compartiste datos financieros, contactá al banco o proveedor de pagos.",
+        "Si instalaste una aplicación desconocida, solicitá asistencia técnica confiable y revisá el dispositivo.",
+        "Conservá la evidencia si hubo una operación o acceso no autorizado."
+      ]
+    }
+  ],
+  "ref": "No uses enlaces recibidos para iniciar sesión o pagar. Accedé al servicio escribiendo su dirección oficial o desde su aplicación.",
+  "completed": false
+}

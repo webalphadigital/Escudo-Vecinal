@@ -1,0 +1,54 @@
+{
+  "id": "ofertas_laborales_falsas",
+  "title": "Ofertas laborales falsas",
+  "icon": "💼",
+  "tips": [
+    {
+      "title": "1. Identificá propuestas que parecen demasiado fáciles",
+      "content": "Una oferta puede prometer ingresos altos, contratación inmediata o trabajo remoto sin explicar tareas, requisitos ni condiciones. Esas señales merecen una verificación adicional.",
+      "details": [
+        "Buscá el nombre de la empresa y comprobá que exista una publicación laboral en sus canales oficiales.",
+        "Desconfiá de mensajes genéricos que no mencionan el puesto ni tu experiencia.",
+        "No tomes una promesa de contratación como prueba de que la propuesta es real."
+      ]
+    },
+    {
+      "title": "2. Nunca pagues para conseguir un empleo",
+      "content": "Una señal de alerta importante es que te pidan dinero para inscribirte, reservar una vacante, comprar materiales obligatorios o realizar una capacitación como condición para ingresar.",
+      "details": [
+        "No transfieras dinero para participar de una selección.",
+        "No compres equipos o cursos a un proveedor indicado por un reclutador desconocido sin verificarlo.",
+        "Consultá directamente a la empresa mediante sus canales oficiales."
+      ]
+    },
+    {
+      "title": "3. Protegé tus documentos y datos",
+      "content": "Algunas falsas búsquedas laborales buscan obtener documentos, datos bancarios o credenciales que luego pueden utilizarse para suplantar tu identidad.",
+      "details": [
+        "No envíes fotografías de tarjetas, contraseñas ni códigos de verificación.",
+        "Compartí documentación solo cuando hayas verificado la empresa y el proceso.",
+        "No ingreses datos en formularios vinculados desde perfiles o dominios dudosos."
+      ]
+    },
+    {
+      "title": "4. Revisá la identidad del reclutador",
+      "content": "Los estafadores pueden usar nombres, fotografías y perfiles que imitan a profesionales de recursos humanos.",
+      "details": [
+        "Comprobá que el dominio del correo coincida con el dominio oficial de la empresa.",
+        "Verificá el perfil del reclutador por un canal independiente.",
+        "Desconfiá si la conversación se traslada rápidamente a mensajería privada y evita canales corporativos."
+      ]
+    },
+    {
+      "title": "5. Si ya compartiste información o dinero",
+      "content": "Actuá rápidamente para proteger tus cuentas y dejar constancia de lo ocurrido.",
+      "details": [
+        "Contactá a tu banco o proveedor de pagos si realizaste una transferencia.",
+        "Cambiá las contraseñas que hayas compartido desde un dispositivo seguro.",
+        "Guardá mensajes, comprobantes y datos de la publicación para realizar el reclamo o denuncia correspondiente."
+      ]
+    }
+  ],
+  "ref": "Una búsqueda laboral legítima debe permitir verificar la empresa, el puesto y las condiciones. No pagues para obtener una vacante.",
+  "completed": false
+}

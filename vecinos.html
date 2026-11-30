@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escudo Vecinal · Vecinos</title>
+<meta name="description" content="Aprendé a reconocer estafas digitales, practicá con simulaciones y verificá mensajes sospechosos.">
+<meta name="theme-color" content="#031451">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V6m7 14V10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8.5" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4M12 17.3v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6M9 11.5h.01M15 11.5h.01"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.7 10v8m4.6-8v8M19 10v8M3 21h18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 20v-5h4v5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.6L7.5 21l4.5-2.6 4.5 2.6-1.2-7.4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+ </defs>
+</svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="container hdr">
+<a class="logo" href="index.html" aria-label="Escudo Vecinal, portal de entrada"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#1478F0"/><path d="M10.5 16.5l4 4 7.5-8.5" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Escudo Vecinal</span></a>
+<nav class="nav" aria-label="Navegación principal">
+<a href="#practica">Practicar</a><a href="#verificador">Verificar</a><a href="#modulos">Aprender</a><a href="#manual">Manual</a>
+</nav>
+<a class="btn ghost" href="municipios.html">Municipios e instituciones</a>
+<div id="uarea" aria-live="polite"></div>
+</div></header>
+<div class="container"><div id="vbanner" aria-live="polite"></div></div>
+<main id="contenido" class="container">
+<section id="vecino">
+
+ <section class="hero">
+  <div class="container hero-grid">
+   <div class="hero-copy">
+    <span class="eyebrow-pill"><i></i>Prevención digital gratuita · Abierta a todas las personas</span>
+    <h1>App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos.</h1>
+    <div class="cta-row">
+     <a class="btn lg light" href="#verificador" data-go="verificador">Verificar un mensaje <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     <a class="btn lg outline-light" href="#modulos" data-go="modulos">Ver los módulos</a>
+    </div>
+    <ul class="trust">
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gratis</li>
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Módulos de 5 minutos</li>
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Simulaciones y verificador</li>
+    </ul>
+   </div>
+   <div class="hero-art">
+    <div class="brand-banner photo-empty" aria-hidden="true"></div>
+   </div>
+  </div>
+ </section>
+
+ <div class="container">
+  <div class="pillars">
+   <div class="pillar"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><h3>Capacitación en 5 minutos</h3><p>Módulos breves sobre las estafas más frecuentes.</p></div>
+   <div class="pillar"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>Simulaciones y verificador</h3><p>Practicá con mensajes simulados y analizá los sospechosos.</p></div>
+   <div class="pillar"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Datos para tu municipio</h3><p>Indicadores agregados para orientar acciones de prevención.</p></div>
+   <div class="pillar"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Comunidad más segura</h3><p>Prevención abierta a todas las personas.</p></div>
+  </div>
+
+  <section class="sec" id="practica">
+   <div class="split">
+    <div class="copy">
+     <span class="eyebrow">Simulación</span>
+     <h2>Practicá con mensajes simulados</h2>
+     <p class="sub">Elegí qué harías ante un mensaje sospechoso y mirá al instante cuál es la respuesta correcta y por qué.</p>
+     <ul class="bullets">
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Situaciones parecidas a las reales</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Explicación después de cada respuesta</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sin riesgo: es solo práctica</li>
+     </ul>
+    </div>
+    <div class="phone" aria-live="polite">
+     <div class="phone-top">
+      <span class="avatar-sm" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+      <div><div class="chat-head" id="sHead"></div><span class="chat-sub">Mensaje de práctica</span></div>
+      <span class="tag" id="sCount"></span>
+     </div>
+     <div class="chat-body"><div class="bubble" id="sMsg"></div></div>
+     <div class="q">¿Qué hacés?</div>
+     <div class="opts" id="sOpts"></div>
+     <div id="sFb"></div>
+     <div class="row"><button class="btn ghost" id="sNext" hidden>Siguiente mensaje</button></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec ver" id="verificador">
+   <div class="sec-head">
+    <span class="eyebrow">Verificador</span>
+    <h2>Verificador de mensajes</h2>
+    <p class="sub">Analizá un mensaje, enlace o situación sospechosa para identificar señales de alerta y recibir recomendaciones.</p>
+   </div>
+   <div class="ver-card">
+    <div class="ver-form">
+     <label for="vt" class="lbl">Mensaje o situación</label>
+     <textarea id="vt" maxlength="3000" aria-describedby="vprivacy vcounter" placeholder="Ej.: Hola, soy del Banco X. Para cancelar un movimiento sospechoso, pasame el código que te enviamos."></textarea>
+     <p class="fine privacy-note" id="vprivacy">Antes de verificar, reemplazá nombres, teléfonos, correos, direcciones, CBU, números de operación y códigos por datos ficticios. No pegues contraseñas, códigos de verificación ni información bancaria.</p>
+     <p class="fine" id="vcounter" aria-live="polite">0 / 3000 caracteres</p>
+     <label for="vch" class="lbl">Canal por el que llegó</label>
+     <select id="vch" class="field"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="email">Correo electrónico</option><option value="llamada">Llamada</option><option value="otro">Otro</option></select>
+     <div class="row-actions"><button class="btn" id="vgo"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg>Verificar</button><button class="btn ghost" id="vex">Usar ejemplo</button></div>
+     <p class="fine">Al verificar, el texto se envía al servicio de análisis de Escudo Vecinal. El procesamiento puede involucrar proveedores técnicos externos según la configuración del servicio. No ingreses datos personales ni financieros. El resultado es orientativo, no una garantía de seguridad.</p>
+    </div>
+    <div class="ver-out"><div id="vres" class="vres" aria-live="polite"></div></div>
+   </div>
+  </section>
+
+  <section class="sec" id="como">
+   <div class="sec-head">
+    <span class="eyebrow">Cómo funciona</span>
+    <h2>Cuatro pasos para protegerte</h2>
+   </div>
+   <ol class="steps">
+    <li><span class="step-n">1</span><h3>Entrá como vecino</h3><p>Elegí el modo <b>Vecino</b>.</p></li>
+    <li><span class="step-n">2</span><h3>Aprendé en 5 minutos</h3><p>Módulos de 5 minutos: bancos falsos, WhatsApp, compras online, premios, ciberacoso y protección de cuentas.</p></li>
+    <li><span class="step-n">3</span><h3>Practicá y verificá</h3><p>Practicá con mensajes simulados y usá el verificador cuando algo te dé mala espina.</p></li>
+    <li><span class="step-n">4</span><h3>Obtené tu certificado</h3><p>Completá los 6 módulos y obtené tu certificado.</p></li>
+   </ol>
+  </section>
+
+  <section class="sec" id="modulos">
+   <div class="sec-head">
+    <span class="eyebrow">Formación</span>
+    <h2>Módulos de 5 minutos</h2>
+    <p class="sub">Cada módulo lo revisa una institución y lo financia un auspiciante, que no controla el contenido.</p>
+   </div>
+   <div class="mods" id="mods"></div>
+   <div id="lesson"></div>
+  </section>
+
+  <section class="sec" id="gate">
+   <div class="panel">
+    <span class="gate-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></span>
+    <div>
+     <h2>Guardá tu progreso</h2>
+     <p class="sub">Creá tu cuenta gratis para guardar los módulos que completes y obtener tu certificado de participación en prevención digital.</p>
+    </div>
+    <div class="row"><button class="btn" id="gReg">Crear cuenta</button><button class="btn ghost" id="gLog">Iniciar sesión</button></div>
+   </div>
+  </section>
+
+  <section class="sec" id="mine" hidden>
+   <div class="panel">
+    <span class="eyebrow">Tu certificado</span>
+    <h2>Participación en Prevención Digital</h2>
+    <p class="sub">Completá todos los módulos disponibles para obtener tu certificado de participación.</p>
+    <div class="bar" role="progressbar" aria-label="Progreso de módulos" aria-valuemin="0" aria-valuemax="0" id="pbar"><i id="pfill" style="width:0"></i></div>
+    <div class="row" style="margin-top:12px"><span id="ptxt"></span></div>
+    <div id="certBox"></div>
+   </div>
+  </section>
+
+  <section class="sec" id="financia">
+   <div class="sec-head">
+    <span class="eyebrow">Sostenibilidad</span>
+    <h2>Quién lo financia</h2>
+    <p class="sub">El vecino no paga. Los auspiciantes financian módulos temáticos, pero no controlan el contenido educativo: cada módulo lo revisa una institución.</p>
+   </div>
+   <div class="cards-5">
+    <div class="fin"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span><h3>Municipios y gobiernos provinciales</h3><p>Difusión, articulación institucional y acompañamiento.</p></div>
+    <div class="fin"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg></span><h3>Bancos y fintechs</h3><p>Módulos de fraudes bancarios y transferencias.</p></div>
+    <div class="fin"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Telecoms</h3><p>Estafas por WhatsApp, SMS y llamadas.</p></div>
+    <div class="fin"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><h3>Escuelas y universidades</h3><p>Formación de promotores y validación de contenidos.</p></div>
+    <div class="fin"><span class="pi"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><h3>Empresas y comercios</h3><p>Capacitación de empleados y clientes.</p></div>
+   </div>
+  </section>
+
+  <div class="pitch"><p>Escudo Vecinal. App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos.</p></div>
+
+  <div class="help"><span class="hi" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><div>Si ya te estafaron, contactá de inmediato a tu banco o proveedor por sus canales oficiales, solicitá el bloqueo de los medios comprometidos y realizá la denuncia ante la autoridad competente de tu jurisdicción. Escudo Vecinal orienta, pero no reemplaza a las autoridades.</div></div>
+<section class="sec" id="manual">
+ <div class="sec-head"><span class="eyebrow">Ayuda</span><h2>Manual de usuario</h2>
+ <p class="sub">El archivo del manual que mencionaste no está presente en esta rama del repositorio. No lo reemplacé por un documento nuevo ni por contenido inventado.</p></div>
+ <div class="panel"><p class="note">Pendiente de incorporar el manual original en esta sección cuando esté disponible en el repositorio.</p></div>
+</section>
+
+</section>
+<section id="auth" hidden>
+
+ <div class="container">
+  <div class="auth-wrap">
+   <aside class="auth-side">
+    <span class="gate-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+    <h2>Tu progreso, siempre con vos</h2>
+    <ul>
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Guardá los módulos que completes</li>
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Obtené tu certificado de participación en prevención digital</li>
+     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gratis y abierto a todas las personas</li>
+    </ul>
+   </aside>
+   <div class="auth-card">
+    <h1 id="aTitle">Tu cuenta</h1>
+    <div id="aBody"></div>
+   </div>
+  </div>
+ </div>
+
+</section>
+</main>
+<footer class="site-footer">
+ <div class="container">
+  <div class="foot">
+   <div>
+    <a class="logo" href="#top" data-go="top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#1478F0"/><path d="M10.500 16.500l4 4 7.500-8.500" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Escudo Vecinal</span></a>
+    <p>Prevención y educación digital para personas, organizaciones e instituciones.</p>
+   </div>
+   <nav class="foot-nav" aria-label="Pie de página">
+    <b>Explorá</b>
+    <a href="#como">Cómo funciona</a>
+    <a href="#verificador">Verificador de mensajes</a>
+    <a href="#modulos">Módulos de 5 minutos</a>
+   </nav>
+  </div>
+  <p class="foot-base">Escudo Vecinal orienta, pero no reemplaza a las autoridades. Ante cualquier duda, verificá siempre por los canales oficiales.</p>
+ </div>
+</footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/vecinos.js"></script>
+</body></html>
