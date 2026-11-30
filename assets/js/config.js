@@ -1,0 +1,1 @@
+(function(){ "use strict"; window.EV_CONFIG=Object.freeze({API_BASE:"https://escudo-vecinal-backend-odxw.onrender.com/api"}); })();
