@@ -137,7 +137,7 @@ def resend_verification(body: EmailIn):
 @router.post("/forgot-password", dependencies=[Depends(limiter(3, 60))])
 def forgot_password(body: EmailIn):
     try:
-        auth_client().auth.reset_password_for_email(body.email, {"redirect_to": f"{config.FRONTEND_URL}/?reset=1"})
+        auth_client().auth.reset_password_for_email(body.email, {"redirect_to": f"{config.FRONTEND_URL}/municipios.html?reset=1"})
     except Exception:
         pass
     return {"ok": True, "message": "Si la cuenta existe, te enviamos un email para restablecer la contraseña."}
