@@ -4,9 +4,9 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Header, HTTPException
 
 from ..core import config
-from ..core.deps import auth_client, db, get_current_user, user_from_token
+from ..core.deps import auth_client, db, get_current_user
 from ..core.ratelimit import limiter
-from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, ResetIn
+from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, RecoveryOtpIn
 from ..services.emailer import send_welcome
 
 logger = logging.getLogger(__name__)
@@ -137,17 +137,32 @@ def resend_verification(body: EmailIn):
 @router.post("/forgot-password", dependencies=[Depends(limiter(3, 60))])
 def forgot_password(body: EmailIn):
     try:
-        auth_client().auth.reset_password_for_email(body.email, {"redirect_to": f"{config.FRONTEND_URL}/municipios.html?reset=1"})
-    except Exception:
-        pass
-    return {"ok": True, "message": "Si la cuenta existe, te enviamos un email para restablecer la contraseña."}
+        auth_client().auth.reset_password_for_email(
+            body.email,
+            {"redirect_to": f"{config.FRONTEND_URL}/municipios.html?reset=1"},
+        )
+    except Exception as exc:
+        # Keep the response generic; never disclose whether an account exists.
+        logger.warning("Password recovery request failed (%s)", type(exc).__name__)
+    return {
+        "ok": True,
+        "message": "Si la cuenta existe, recibirás un código de recuperación por correo.",
+    }
 
 
-@router.post("/reset-password", dependencies=[Depends(limiter(5, 60))])
-def reset_password(body: ResetIn):
+@router.post("/verify-recovery-otp", dependencies=[Depends(limiter(5, 60))])
+def verify_recovery_otp(body: RecoveryOtpIn):
     try:
-        user = user_from_token(body.token)
-        db().auth.admin.update_user_by_id(user["id"], {"password": body.password})
-    except Exception:
-        raise HTTPException(400, "El link venció o no es válido.")
+        verified = auth_client().auth.verify_otp({
+            "email": body.email,
+            "token": body.token,
+            "type": "recovery",
+        })
+        user = verified.user
+        if not user or not user.id:
+            raise ValueError("Recovery OTP did not return a user")
+        db().auth.admin.update_user_by_id(user.id, {"password": body.password})
+    except Exception as exc:
+        logger.warning("Password recovery verification failed (%s)", type(exc).__name__)
+        raise HTTPException(400, "El código no es válido o venció. Revisá el correo e intentá nuevamente.")
     return {"ok": True, "message": "Contraseña actualizada. Ya podés iniciar sesión."}
