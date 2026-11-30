@@ -164,11 +164,11 @@ function logout(){api("/auth/logout",{method:"POST"}).catch(function(){}).then(f
 function setErr(t){var e=$("aErr");if(e)e.textContent=t||""}
 function authScreen(n,o){o=o||{};var b=$("aBody");
  if(n==="reg"){$("aTitle").textContent="Crear cuenta";
-  b.innerHTML='<form id="fReg" novalidate><label class="lbl" for="rn">Nombre</label><input class="field" id="rn" autocomplete="name"><label class="lbl" for="re">Email</label><input class="field" id="re" type="email" autocomplete="email"><label class="lbl" for="rp">Contraseña (mínimo 8 caracteres)</label><input class="field" id="rp" type="password" autocomplete="new-password"><label class="lbl" for="rm">Municipio</label><input class="field" id="rm" autocomplete="off" placeholder="Ingresá tu municipio"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Crear cuenta</button><button class="btn ghost" type="button" id="aSw">Ya tengo cuenta</button></div></form>';
+  b.innerHTML='<form id="fReg" novalidate><label class="lbl" for="rn">Nombre</label><input class="field" id="rn" autocomplete="name"><label class="lbl" for="re">Email</label><input class="field" id="re" type="email" autocomplete="email"><label class="lbl" for="rp">Contraseña (mínimo 8 caracteres)</label><input class="field" id="rp" type="password" autocomplete="new-password"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Crear cuenta</button><button class="btn ghost" type="button" id="aSw">Ya tengo cuenta</button></div></form>';
   $("aSw").onclick=function(){authScreen("log")};
   $("fReg").onsubmit=function(ev){ev.preventDefault();
-   var d={name:$("rn").value.trim(),email:$("re").value.trim(),password:$("rp").value,municipality:$("rm").value.trim()};
-   if(!d.name||!d.municipality){setErr("Completá tu nombre y tu municipio.");return}
+   var d={name:$("rn").value.trim(),email:$("re").value.trim(),password:$("rp").value,};
+   if(!d.name){setErr("Completá tu nombre.");return}
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){setErr("Ingresá un email válido.");return}
    if(d.password.length<8){setErr("La contraseña debe tener al menos 8 caracteres.");return}
    setErr("");$("aGo").disabled=true;
