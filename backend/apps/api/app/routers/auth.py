@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from ..core import config
 from ..core.deps import auth_client, db, get_current_user
 from ..core.ratelimit import limiter
-from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, RecoveryOtpIn
+from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, RecoveryOtpIn, RecoveryRequestIn, RecoveryLinkIn
 from ..services.emailer import send_welcome
 
 logger = logging.getLogger(__name__)
@@ -135,19 +135,35 @@ def resend_verification(body: EmailIn):
 
 
 @router.post("/forgot-password", dependencies=[Depends(limiter(3, 60))])
-def forgot_password(body: EmailIn):
+def forgot_password(body: RecoveryRequestIn):
+    # The destination is selected by the portal, never supplied as an arbitrary URL.
+    page = "municipios.html" if body.portal == "institution" else "vecinos.html"
     try:
         auth_client().auth.reset_password_for_email(
             body.email,
-            {"redirect_to": f"{config.FRONTEND_URL}/municipios.html?reset=1"},
+            {"redirect_to": f"{config.FRONTEND_URL}/{page}?reset=1"},
         )
     except Exception as exc:
         # Keep the response generic; never disclose whether an account exists.
         logger.warning("Password recovery request failed (%s)", type(exc).__name__)
     return {
         "ok": True,
-        "message": "Si la cuenta existe, recibirás un código de recuperación por correo.",
+        "message": "Si la cuenta existe, recibirás un enlace de recuperación por correo.",
     }
+
+
+@router.post("/reset-password", dependencies=[Depends(limiter(5, 60))])
+def reset_password(body: RecoveryLinkIn):
+    try:
+        verified = auth_client().auth.get_user(body.access_token)
+        user = verified.user
+        if not user or not user.id:
+            raise ValueError("Recovery access token did not return a user")
+        db().auth.admin.update_user_by_id(user.id, {"password": body.password})
+    except Exception as exc:
+        logger.warning("Password recovery link failed (%s)", type(exc).__name__)
+        raise HTTPException(400, "El enlace no es válido o venció. Solicitá uno nuevo e intentá otra vez.")
+    return {"ok": True, "message": "Contraseña actualizada. Ya podés iniciar sesión."}
 
 
 @router.post("/verify-recovery-otp", dependencies=[Depends(limiter(5, 60))])
