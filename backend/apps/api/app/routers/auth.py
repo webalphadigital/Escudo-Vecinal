@@ -1,3 +1,4 @@
+import logging
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -8,6 +9,8 @@ from ..core.ratelimit import limiter
 from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, ResetIn
 from ..services.emailer import send_welcome
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 REGISTER_RESPONSE = {
     "ok": True,
@@ -15,11 +18,19 @@ REGISTER_RESPONSE = {
 }
 
 
-def _err(e: Exception) -> str:
-    m = str(e).lower()
-    if "password" in m:
-        return "La contraseña no es válida o es demasiado débil."
-    return "No se pudo completar la operación."
+def _auth_error_kind(exc: Exception) -> str:
+    """Classify provider errors without returning internal details to the browser."""
+    message = str(exc).lower()
+    if "confirm" in message or "not confirmed" in message:
+        return "unverified"
+    if any(term in message for term in (
+        "invalid login credentials", "invalid credentials", "invalid email or password",
+        "user not found", "password is incorrect", "invalid password",
+    )):
+        return "credentials"
+    if "password" in message and any(term in message for term in ("weak", "short", "at least", "invalid")):
+        return "password"
+    return "provider"
 
 
 @router.post("/register", dependencies=[Depends(limiter(5, 60))])
@@ -33,31 +44,64 @@ def register(body: RegisterIn):
                 "email_redirect_to": f"{config.FRONTEND_URL}/?verified=1",
             },
         })
-        if res.user and getattr(res.user, "identities", None):
-            if len(res.user.identities) > 0:
-                send_welcome(body.email, body.name)
     except Exception as exc:
-        # Existing-account and provider errors intentionally share the same public response.
-        if "password" in str(exc).lower():
+        kind = _auth_error_kind(exc)
+        if kind == "password":
             raise HTTPException(400, "La contraseña no es válida o es demasiado débil.")
+        if kind == "credentials":
+            # Do not reveal whether an email is already registered.
+            return REGISTER_RESPONSE
+        logger.error("Supabase signup failed (%s)", type(exc).__name__)
+        raise HTTPException(
+            503,
+            "No pudimos conectar con el servicio de cuentas. Intentá nuevamente más tarde.",
+        )
+
+    # Supabase may return an empty identities list for an existing account.
+    # Keep the response generic to avoid account enumeration.
+    if res.user and getattr(res.user, "identities", None):
+        if len(res.user.identities) > 0:
+            try:
+                send_welcome(body.email, body.name)
+            except Exception as exc:
+                logger.warning("Welcome email could not be sent (%s)", type(exc).__name__)
     return REGISTER_RESPONSE
 
 
 @router.post("/login", dependencies=[Depends(limiter(10, 60))])
 def login(body: LoginIn):
     try:
-        res = auth_client().auth.sign_in_with_password({"email": body.email, "password": body.password})
-    except Exception as e:
-        if "confirm" in str(e).lower():
+        res = auth_client().auth.sign_in_with_password({
+            "email": body.email,
+            "password": body.password,
+        })
+    except Exception as exc:
+        kind = _auth_error_kind(exc)
+        if kind == "unverified":
             raise HTTPException(403, "Tu cuenta todavía no está verificada. Revisá tu email.")
-        raise HTTPException(401, "Email o contraseña incorrectos.")
-    u, s = res.user, res.session
+        if kind in ("credentials", "password"):
+            raise HTTPException(401, "Email o contraseña incorrectos.")
+        logger.error("Supabase login failed (%s)", type(exc).__name__)
+        raise HTTPException(
+            503,
+            "No pudimos conectar con el servicio de cuentas. Intentá nuevamente más tarde.",
+        )
+
+    u, session = res.user, res.session
+    if not u or not session or not session.access_token:
+        if u and not u.email_confirmed_at:
+            raise HTTPException(403, "Tu cuenta todavía no está verificada. Revisá tu email.")
+        logger.error("Supabase login returned no user or session")
+        raise HTTPException(503, "El servicio de cuentas no pudo iniciar la sesión. Intentá nuevamente.")
     meta = u.user_metadata or {}
     return {
-        "token": s.access_token,
+        "token": session.access_token,
         "user": {
-            "id": u.id, "name": meta.get("name", ""), "email": u.email,
-            "municipality": meta.get("municipality", ""), "verified": u.email_confirmed_at is not None,
+            "id": u.id,
+            "name": meta.get("name", ""),
+            "email": u.email,
+            "municipality": meta.get("municipality", ""),
+            "verified": u.email_confirmed_at is not None,
         },
     }
 
