@@ -13,6 +13,11 @@
   login(email,pw).then(function(){showMetrics();loadMetrics()}).catch(function(err){if(err.status===403)$("loginError").textContent="La cuenta todavía no está verificada. Revisá el correo de confirmación.";else $("loginError").textContent=err.status===401?"Email o contraseña incorrectos.":err.message}).then(function(){$("loginSubmit").disabled=false});
  });
  $("logout").addEventListener("click",signOut);
+ $("showForgot").addEventListener("click",function(){$("loginForm").hidden=true;$("forgotForm").hidden=false;$("recoveryEmail").value=$("email").value.trim();$("recoveryMessage").textContent=""});
+ $("recoveryCancel").addEventListener("click",function(){$("forgotForm").hidden=true;$("loginForm").hidden=false});
+ $("forgotForm").addEventListener("submit",function(e){e.preventDefault();var email=$("recoveryEmail").value.trim();$("recoverySubmit").disabled=true;$("recoveryMessage").textContent="";
+  window.EVApi.request("/auth/forgot-password",{method:"POST",body:{email:email,portal:"institution"}}).then(function(r){$("recoveryMessage").textContent=r.message||"Si la cuenta existe, recibirás un enlace de recuperación."}).catch(function(err){$("recoveryMessage").textContent="No se pudo solicitar la recuperación: "+err.message}).then(function(){$("recoverySubmit").disabled=false});
+ });
  function periodDates(){var v=$("period").value;if(v==="all")return null;var days=Number(v),to=new Date(),from=new Date(to.getTime()-days*86400000);return{from:from.toISOString(),to:to.toISOString()}}
  function setStatus(message){$("metricsStatus").textContent=message||""}
  function chart(title,rows){if(!rows.length)return "";var max=Math.max.apply(null,rows.map(function(x){return Number(x.value)||0}));return '<section class="chart"><h3>'+esc(title)+'</h3>'+rows.map(function(x){var n=Number(x.value)||0,w=max?Math.max(2,n/max*100):0;return '<div class="hbar"><span>'+esc(x.name)+'</span><div class="t"><i style="width:'+w+'%"></i></div><b>'+fmt(n)+'</b></div>'}).join("")+'</section>'}
