@@ -57,5 +57,13 @@
  var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="reporte-escudo-vecinal.csv";a.click();URL.revokeObjectURL(url);
  });
  $("printReport").addEventListener("click",function(){window.print()});
- if(window.EVAuth.getToken()){authMe().then(function(){showMetrics();loadMetrics()}).catch(function(){window.EVAuth.clearToken();showLogin()})}else showLogin();
+ if(/[?&]reset=1/.test(window.location.search)){
+  var recoveryToken=new URLSearchParams(window.location.hash.slice(1)).get("access_token");
+  if(recoveryToken){
+   $("muniLogin").innerHTML='<div class="auth-card"><h2>Restablecer contraseña institucional</h2><form id="institutionResetForm"><label class="lbl" for="institutionNewPassword">Nueva contraseña (mínimo 8 caracteres)</label><input class="field" id="institutionNewPassword" type="password" minlength="8" autocomplete="new-password" required><p class="note" id="institutionResetMessage" role="alert"></p><div class="row"><button class="btn" id="institutionResetSubmit" type="submit">Guardar contraseña</button></div></form></div>';
+   $("institutionResetForm").addEventListener("submit",function(e){e.preventDefault();var password=$("institutionNewPassword").value;if(password.length<8){$("institutionResetMessage").textContent="La contraseña debe tener al menos 8 caracteres.";return}
+    $("institutionResetSubmit").disabled=true;window.EVApi.request("/auth/reset-password",{method:"POST",body:{access_token:recoveryToken,password:password}}).then(function(){window.history.replaceState(null,"",window.location.pathname);showLogin("Contraseña actualizada. Ya podés iniciar sesión.")}).catch(function(err){$("institutionResetMessage").textContent=err.message;$("institutionResetSubmit").disabled=false});
+   });
+  }else showLogin("El enlace no contiene un token de recuperación válido. Solicitá uno nuevo.");
+ }else if(window.EVAuth.getToken()){authMe().then(function(){showMetrics();loadMetrics()}).catch(function(){window.EVAuth.clearToken();showLogin()})}else showLogin();
 })();
