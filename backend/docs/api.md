@@ -1,35 +1,43 @@
 # Contrato de la API (Escudo Vecinal)
 
-Base: `/api`. Errores siempre como `{ "message": "..." }`. 401 = sesión inválida, 403 = cuenta sin verificar o sin permiso.
-Rutas con sesión: enviar `Authorization: Bearer <token>`.
+Base: `/api`. Errores: `{ "message": "..." }`. 401 = sesión inválida; 403 = cuenta sin verificar o sin permiso. Rutas protegidas reciben `Authorization: Bearer <token>`.
 
 ## Auth
-- `POST /auth/register` `{name,email,password,municipality}` → `{ok,message,user:{id,name,email,verified:false}}`
-- `POST /auth/login` `{email,password}` → `{token,user:{id,name,email,municipality,verified}}` (403 si no verificó)
+- `POST /auth/register` `{name,email,password,municipality}` → respuesta neutra constante. No revela si el email ya existe.
+- `POST /auth/login` `{email,password}` → `{token,user:{id,name,email,municipality,verified}}`
 - `POST /auth/logout` → `{ok:true}`
 - `GET /auth/me` → `{user:{id,email,verified,name,municipality}}`
-- `POST /auth/resend-verification` `{email}` → `{ok,message}`
-- `POST /auth/forgot-password` `{email}` → `{ok,message}`
-- `POST /auth/reset-password` `{token,password}` → `{ok,message}`
+- `POST /auth/resend-verification` y `POST /auth/forgot-password` → respuestas neutras.
 
 ## Verificador
-- `POST /analyze` `{text,channel}` (channel: whatsapp|sms|email|llamada|otro) →
-  `{risk:"alto|medio|bajo",title,signals:[...],advice,action}`
-  action: `bloquear_y_denunciar | verificar_canal_oficial | ante_la_duda_verificar`
+- `POST /analyze` `{text,channel}` → `{risk,title,signals,advice,action}`.
+- El mensaje original se analiza localmente mediante reglas y no se envía al proveedor de IA. La IA, si está configurada, recibe únicamente canal, categoría, riesgo y señales genéricas. No se almacena texto del mensaje.
 
-## Módulos (sesión opcional: con sesión trae `completed`)
-- `GET /modules` → `[{id,title,icon,sponsor,tips:[...],ref,completed}]`
-- `GET /modules/:id` → mismo objeto
-- `POST /modules/:id/complete` (sesión verificada) → `{ok:true,completed:true}`
+## Módulos
+- `GET /modules` → `[{id,title,icon,sponsor,tips,ref,completed}]`
+- `GET /modules/:id` → mismo objeto.
+- `POST /modules/:id/complete` → `{ok:true,completed:true}`.
+- El catálogo y la elegibilidad del certificado se calculan dinámicamente sobre todos los módulos activos; no hay un total fijo en código.
 
 ## Simulaciones
-- `GET /simulations` → `[{id,from,message,options:[...]}]` (sin la respuesta correcta)
-- `POST /simulations/:id/answer` `{option:int}` → `{correct,correct_option,feedback}`
+- `GET /simulations` → `[{id,from,message,options}]` (no expone la respuesta correcta).
+- `POST /simulations/:id/answer` `{option:int}` → `{correct,correct_option,feedback}`.
 
-## Certificado (sesión verificada)
-- `GET /certificate` → `{issued:false,eligible:bool}` o `{issued:true,eligible:false,name,code,tx_hash,explorer_url}`
-- `POST /certificate` `{name}` → `{ok:true,issued:true,name,code,tx_hash,explorer_url}` (403 si faltan módulos, 409 si ya emitido)
+## Certificados de participación
+- `GET /certificate` → estado de emisión y elegibilidad.
+- `POST /certificate` `{name}` → emite un certificado de participación al completar todos los módulos. No es una acreditación oficial. En producción se bloquea la emisión si `CERT_SALT=dev-salt`.
+- `GET /certificate/verify/{code}` es público y limitado por IP: `{valid,type,issued_at,name}`. El nombre se abrevia como primer nombre e inicial; no devuelve datos de cuenta. Tipo: `participación`.
 
 ## Municipio
-- `GET /municipality/metrics` (requiere sesión verificada y habilitación institucional activa) devuelve un objeto con `municipality` y, cuando alcanzan el umbral `K_MIN`, `simulations`, `detection_rate` y `verifications`. También puede incluir `sponsors` y `scam_types` agregados por categoría.
-  No devuelve `neighbors`, `certified`, `modules` ni `zones` en la implementación actual. Los grupos por debajo de `K_MIN` se omiten.
+- `GET /municipality/metrics?from=ISO_DATETIME&to=ISO_DATETIME` requiere sesión verificada y habilitación institucional activa.
+- Los conteos exactos se calculan en PostgreSQL mediante la RPC `municipality_metrics`, no en páginas de resultados del cliente.
+- Devuelve `simulations`, `detection_rate`, `verifications`, `scam_types` y `modules` únicamente cuando cada grupo alcanza `K_MIN`. Los datos de módulos provienen de `municipality_memberships` activos y progreso agregado.
+- Si se envían ambos límites de período, puede incluir `comparison` frente al período anterior de igual duración. Cada métrica comparada aparece solo si ambos períodos superan `K_MIN`.
+- Cada consulta se registra en `access_audit` con user_id, municipio, endpoint y fecha; nunca IP ni contenido de consulta. Roles institucionales: `admin` y `viewer`.
+
+## Configuración de red
+- `TRUSTED_PROXY_HOPS` define cuántos proxies confiables agregan direcciones al final de `X-Forwarded-For` (predeterminado: 1). Ajustar al número real de proxies del entorno. Con 0 se ignora la cabecera.
+
+## Pendientes conocidos
+- El frontend invoca `GET /campaigns/resolve`, pero ese endpoint no está implementado. Queda documentado como pendiente; no se agrega en este cambio.
+- Las migraciones SQL 003, 004 y 005 se preparan en el repositorio, pero deben revisarse y aplicarse manualmente en un entorno controlado. No se ejecutaron.

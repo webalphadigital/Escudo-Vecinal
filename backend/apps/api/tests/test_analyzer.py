@@ -18,3 +18,26 @@ def test_ia_no_baja_el_riesgo():
     base = analyze("Soy del banco, pasame el código")
     m = merge(base, {"risk": "bajo", "title": "x", "signals": [], "advice": "x"})
     assert m["risk"] == "alto"
+
+
+def test_ahora_y_alias_solos_no_son_riesgo():
+    assert analyze("Ahora estoy llegando")["risk"] == "bajo"
+    assert analyze("Mi alias es ejemplo")["risk"] == "bajo"
+
+
+def test_falsa_oferta_laboral():
+    r = analyze("Oferta laboral remota: pagá una inscripción para ingresar")
+    assert r["risk"] in ("medio", "alto")
+    assert r["category"] == "Ofertas laborales falsas"
+
+
+def test_paquete_con_dominio_shop():
+    r = analyze("Aviso: paquete retenido, seguí la entrega en https://correo-entrega.shop/track")
+    assert r["risk"] in ("medio", "alto")
+    assert r["category"] == "Enlaces sospechosos"
+
+
+def test_suplantacion_por_correo():
+    r = analyze("Correo electrónico: tu cuenta bancaria está bloqueada, verificá tu cuenta en https://banco-seguro.info")
+    assert r["risk"] == "alto"
+    assert r["category"] == "Correos fraudulentos"

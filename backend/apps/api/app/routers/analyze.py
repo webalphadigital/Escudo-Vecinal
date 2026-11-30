@@ -14,8 +14,8 @@ router = APIRouter(prefix="/api", tags=["analyze"])
 @router.post("/analyze", dependencies=[Depends(limiter(20, 60))])
 def analyze_message(body: AnalyzeIn, user: Optional[dict] = Depends(get_optional_user)):
     base = analyze(body.text)
-    result = merge(base, ai.refine(body.text, body.channel, base))
-    # Estadística anónima: NUNCA se guarda el texto, solo categoría, riesgo, canal y municipio.
+    result = merge(base, ai.refine(body.channel, base))
+    # Persist only anonymous counters; never persist the submitted text.
     try:
         db().table("analysis_events").insert({
             "category": base["category"],

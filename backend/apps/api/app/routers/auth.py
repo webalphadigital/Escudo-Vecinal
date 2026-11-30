@@ -9,12 +9,14 @@ from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, ResetIn
 from ..services.emailer import send_welcome
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+REGISTER_RESPONSE = {
+    "ok": True,
+    "message": "Si los datos permiten crear una cuenta, recibirás un email para continuar.",
+}
 
 
 def _err(e: Exception) -> str:
     m = str(e).lower()
-    if "already" in m and "regist" in m:
-        return "Ya existe una cuenta con ese email."
     if "password" in m:
         return "La contraseña no es válida o es demasiado débil."
     return "No se pudo completar la operación."
@@ -31,17 +33,14 @@ def register(body: RegisterIn):
                 "email_redirect_to": f"{config.FRONTEND_URL}/?verified=1",
             },
         })
-    except Exception as e:
-        raise HTTPException(400, _err(e))
-    if not res.user:
-        raise HTTPException(400, "No se pudo crear la cuenta.")
-    # El perfil lo crea el trigger handle_new_user de la base (ver migración).
-    send_welcome(body.email, body.name)
-    return {
-        "ok": True,
-        "message": "Te enviamos un email para confirmar tu cuenta.",
-        "user": {"id": res.user.id, "name": body.name, "email": body.email, "verified": False},
-    }
+        if res.user and getattr(res.user, "identities", None):
+            if len(res.user.identities) > 0:
+                send_welcome(body.email, body.name)
+    except Exception as exc:
+        # Existing-account and provider errors intentionally share the same public response.
+        if "password" in str(exc).lower():
+            raise HTTPException(400, "La contraseña no es válida o es demasiado débil.")
+    return REGISTER_RESPONSE
 
 
 @router.post("/login", dependencies=[Depends(limiter(10, 60))])
@@ -87,7 +86,7 @@ def resend_verification(body: EmailIn):
             "options": {"email_redirect_to": f"{config.FRONTEND_URL}/?verified=1"},
         })
     except Exception:
-        pass  # misma respuesta siempre: no revelamos si el email existe
+        pass
     return {"ok": True, "message": "Si la cuenta existe y no está verificada, te reenviamos el email."}
 
 
@@ -102,7 +101,6 @@ def forgot_password(body: EmailIn):
 
 @router.post("/reset-password", dependencies=[Depends(limiter(5, 60))])
 def reset_password(body: ResetIn):
-    """`token` es el access_token que Supabase agrega al link del email de recuperación."""
     try:
         user = user_from_token(body.token)
         db().auth.admin.update_user_by_id(user["id"], {"password": body.password})
