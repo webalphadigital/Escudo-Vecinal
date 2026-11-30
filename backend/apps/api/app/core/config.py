@@ -32,4 +32,14 @@ CERT_SALT = os.environ.get("CERT_SALT", "dev-salt")
 EXPLORER_TX_URL = os.environ.get("EXPLORER_TX_URL", "")
 ENV = os.environ.get("ENV", "development").strip().lower()
 
-K_MIN = int(os.environ.get("K_MIN", "5"))
+def _validated_k_min(raw: str) -> int:
+    try:
+        value = int(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("K_MIN must be an integer greater than or equal to 5") from exc
+    if value < 5:
+        raise ValueError("K_MIN must be greater than or equal to 5")
+    return value
+
+
+K_MIN = _validated_k_min(os.environ.get("K_MIN", "5"))
