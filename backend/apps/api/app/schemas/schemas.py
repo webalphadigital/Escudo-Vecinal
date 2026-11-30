@@ -7,7 +7,7 @@ class RegisterIn(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
-    municipality: str = Field(min_length=1, max_length=100)
+    municipality: str = Field(default="", max_length=100)
 
 
 class LoginIn(BaseModel):
