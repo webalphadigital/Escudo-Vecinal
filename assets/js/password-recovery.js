@@ -24,12 +24,13 @@
   e.preventDefault();
   var email=$("email").value.trim();
   if(!email){setStatus("forgotPasswordStatus","Primero ingresá tu correo electrónico en el campo Email.");$("email").focus();return}
-  forgot.setAttribute("aria-disabled","true");
+  if(!window.EVApi||typeof window.EVApi.request!=="function"){setStatus("forgotPasswordStatus","El servicio de recuperación no está disponible. Recargá la página e intentá nuevamente.");return}
+  forgot.disabled=true;
   setStatus("forgotPasswordStatus","Enviando solicitud…");
   window.EVApi.request("/auth/forgot-password",{method:"POST",body:{email:email}})
    .then(function(r){setStatus("forgotPasswordStatus",r.message||"Si la cuenta existe, recibirás un correo con el enlace para restablecer la contraseña. Revisá también Spam.")})
    .catch(function(err){setStatus("forgotPasswordStatus","No pudimos enviar la solicitud: "+err.message)})
-   .then(function(){forgot.removeAttribute("aria-disabled")});
+   .then(function(){forgot.disabled=false});
  });
  var form=$("passwordResetForm");
  if(form)form.addEventListener("submit",function(e){
