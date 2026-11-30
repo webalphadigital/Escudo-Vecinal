@@ -1,0 +1,54 @@
+{
+  "id": "correos_fraudulentos",
+  "title": "Correos fraudulentos",
+  "icon": "📧",
+  "tips": [
+    {
+      "title": "1. Reconocé los correos que imitan a organizaciones",
+      "content": "Un correo fraudulento puede aparentar provenir de un banco, una empresa de servicios, una tienda o un organismo. El nombre visible del remitente no demuestra que el mensaje sea auténtico.",
+      "details": [
+        "Revisá la dirección completa del remitente, no solo el nombre mostrado.",
+        "Prestá atención a errores, dominios extraños y direcciones que agregan palabras o guiones inusuales.",
+        "No confíes únicamente en logotipos, firmas o formatos conocidos."
+      ]
+    },
+    {
+      "title": "2. Desconfiá de la urgencia y las amenazas",
+      "content": "Algunos mensajes afirman que una cuenta será suspendida, que existe una deuda o que debés validar datos de inmediato. La urgencia busca que actúes sin comprobar el origen.",
+      "details": [
+        "No respondas bajo presión ni abras enlaces por miedo a perder el acceso.",
+        "Ingresá al sitio oficial escribiendo la dirección por tu cuenta.",
+        "Contactá a la organización por los canales publicados oficialmente."
+      ]
+    },
+    {
+      "title": "3. Revisá enlaces y archivos adjuntos",
+      "content": "Los enlaces pueden llevar a páginas que imitan servicios legítimos y los adjuntos pueden contener archivos peligrosos o formularios falsos.",
+      "details": [
+        "No abras archivos inesperados aunque el asunto parezca importante.",
+        "Antes de abrir un enlace, revisá el dominio de destino.",
+        "No descargues programas ni habilites macros por indicación de un correo desconocido."
+      ]
+    },
+    {
+      "title": "4. Protegé tus cuentas",
+      "content": "Si ingresaste una contraseña en una página sospechosa, actuá desde un dispositivo seguro y protegé las cuentas afectadas.",
+      "details": [
+        "Cambiá la contraseña comprometida desde el sitio oficial.",
+        "Cambiá también contraseñas repetidas en otros servicios.",
+        "Activá autenticación multifactor cuando esté disponible y revisá sesiones abiertas."
+      ]
+    },
+    {
+      "title": "5. Qué hacer ante un correo sospechoso",
+      "content": "No es necesario responder ni investigar al remitente. La verificación debe realizarse desde un canal independiente.",
+      "details": [
+        "No reenvíes el correo a otras personas como si fuera legítimo.",
+        "Usá la opción de reportar phishing o correo no deseado del proveedor.",
+        "Conservá la evidencia si hubo una pérdida o acceso no autorizado y realizá el reclamo correspondiente."
+      ]
+    }
+  ],
+  "ref": "Verificá siempre desde el sitio o la aplicación oficial de la organización. Nunca compartas contraseñas, códigos ni datos bancarios por correo.",
+  "completed": false
+}
