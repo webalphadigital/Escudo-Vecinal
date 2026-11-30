@@ -26,7 +26,7 @@ class ResetIn(BaseModel):
 
 class AnalyzeIn(BaseModel):
     model_config = {"str_strip_whitespace": True}
-    text: str = Field(min_length=1, max_length=2000)
+    text: str = Field(min_length=1, max_length=3000)
     channel: Literal["whatsapp", "sms", "email", "llamada", "otro"] = "otro"
 
 
