@@ -19,8 +19,9 @@ class EmailIn(BaseModel):
     email: EmailStr
 
 
-class ResetIn(BaseModel):
-    token: str = Field(min_length=10)
+class RecoveryOtpIn(BaseModel):
+    email: EmailStr
+    token: str = Field(min_length=6, max_length=12)
     password: str = Field(min_length=8, max_length=128)
 
 
