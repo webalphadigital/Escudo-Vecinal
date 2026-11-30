@@ -409,7 +409,6 @@ details{margin-top:12px}
   </nav>
   <div class="seg" role="group" aria-label="Vista">
    <button id="vV" aria-pressed="true">Vecino</button>
-   <button id="vM" aria-pressed="false">Municipio</button>
   </div>
   <div id="uarea"></div>
  </div>
@@ -828,8 +827,8 @@ function authScreen(n,o){o=o||{};var b=$("aBody");
    if(!USER)saveToken(null);$("aGo").disabled=false;
    if(x.status===403||/verific|confirm/i.test(x.message)){pendEmail=email;authScreen("check",{message:"Tu cuenta todavía no está verificada. Revisá tu email o pedí que te lo reenviemos."})}
    else setErr(x.status===401?"Email o contraseña incorrectos.":x.message)})}}
-function showView(v){["vecino","muni","auth"].forEach(function(k){$(k).hidden=k!==v});$("vV").setAttribute("aria-pressed",v!=="muni");$("vM").setAttribute("aria-pressed",v==="muni");if(v==="muni")loadMetrics();window.scrollTo(0,0)}
-$("vV").onclick=function(){showView("vecino")};$("vM").onclick=function(){showView("muni")};
+function showView(v){["vecino","muni","auth"].forEach(function(k){$(k).hidden=k!==v});if($("vV"))$("vV").setAttribute("aria-pressed",v!=="muni");if(v==="muni")loadMetrics();window.scrollTo(0,0)}
+$("vV").onclick=function(){showView("vecino")};
 $("gReg").onclick=function(){showView("auth");authScreen("reg")};$("gLog").onclick=function(){showView("auth");authScreen("log")};
 if(CAMPAIGN_CODE){
  api("/campaigns/resolve?code="+encodeURIComponent(CAMPAIGN_CODE)).then(function(r){
