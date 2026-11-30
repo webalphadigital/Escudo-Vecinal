@@ -68,3 +68,24 @@ def test_ai_refine_payload_only_generic_features(monkeypatch):
     payload = str(captured.get("json", {}))
     assert "text original" not in payload
     assert "Oferta laboral:" not in payload
+
+
+
+from app.core.config import _validated_k_min
+
+
+def test_k_min_defaults_and_accepts_safe_values():
+    assert _validated_k_min("5") == 5
+    assert _validated_k_min("12") == 12
+
+
+def test_k_min_rejects_values_below_privacy_floor():
+    import pytest
+    with pytest.raises(ValueError, match="greater than or equal to 5"):
+        _validated_k_min("4")
+
+
+def test_k_min_rejects_invalid_configuration():
+    import pytest
+    with pytest.raises(ValueError, match="integer"):
+        _validated_k_min("not-a-number")
