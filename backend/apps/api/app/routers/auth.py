@@ -40,7 +40,7 @@ def register(body: RegisterIn):
             "email": body.email,
             "password": body.password,
             "options": {
-                "data": {"name": body.name, "municipality": body.municipality},
+                "data": {"name": body.name},
                 "email_redirect_to": f"{config.FRONTEND_URL}/?verified=1",
             },
         })
@@ -100,7 +100,6 @@ def login(body: LoginIn):
             "id": u.id,
             "name": meta.get("name", ""),
             "email": u.email,
-            "municipality": meta.get("municipality", ""),
             "verified": u.email_confirmed_at is not None,
         },
     }
