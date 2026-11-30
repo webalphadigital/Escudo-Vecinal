@@ -823,7 +823,7 @@ function authScreen(n,o){o=o||{};var b=$("aBody");
   if(!email||!pw){setErr("Ingresá tu email y tu contraseña.");return}
   setErr("");$("aGo").disabled=true;
   api("/auth/login",{method:"POST",body:JSON.stringify({email:email,password:pw})}).then(function(r){var t=pick(r,["token","access_token"]);if(!t)throw new Error("El servidor no devolvió una sesión");saveToken(t);
-   if(r.user){USER=normUser(r);return}return api("/auth/me").then(function(m){USER=normUser(m)})}).then(function(){renderUser();applyGate();loadModules();showView("vecino")}).catch(function(x){
+   if(r.user){USER=normUser(r);return}return api("/auth/me").then(function(m){USER=normUser(m)})}).then(function(){renderUser();applyGate();loadModules();showView(new URLSearchParams(location.search).get("portal")==="municipio"?"muni":"vecino")}).catch(function(x){
    if(!USER)saveToken(null);$("aGo").disabled=false;
    if(x.status===403||/verific|confirm/i.test(x.message)){pendEmail=email;authScreen("check",{message:"Tu cuenta todavía no está verificada. Revisá tu email o pedí que te lo reenviemos."})}
    else setErr(x.status===401?"Email o contraseña incorrectos.":x.message)})}}
@@ -839,7 +839,9 @@ document.addEventListener("click",function(e){var a=e.target.closest("[data-go]"
  if($("vecino").hidden)showView("vecino");
  setTimeout(function(){if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});return}var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},40)});
 renderUser();applyGate();loadSims();
-if(TOKEN){api("/auth/me").then(function(m){USER=normUser(m)}).catch(function(e){if(e.status===401)saveToken(null)}).then(function(){renderUser();applyGate();loadModules()})}else loadModules();
+var institutionalPortal=new URLSearchParams(location.search).get("portal")==="municipio";
+if(institutionalPortal)showView("muni");
+if(TOKEN){api("/auth/me").then(function(m){USER=normUser(m)}).catch(function(e){if(e.status===401)saveToken(null)}).then(function(){renderUser();applyGate();loadModules();if(institutionalPortal)showView("muni")})}else loadModules();
 if(/[?&]verified=(1|true)/.test(location.search)){showView("auth");authScreen("log",{note:"¡Cuenta verificada! Ya podés iniciar sesión."})}
 </script>
 </body>
