@@ -1,5 +1,10 @@
+import pytest
+from fastapi import HTTPException
+
+from app.core import config
+from app.routers.certificate import _short_name, issue
 from app.routers.municipality import _visible
-from app.routers.certificate import _short_name
+from app.schemas.schemas import CertIn
 
 
 def test_municipality_hides_groups_below_k_min():
@@ -26,3 +31,11 @@ def test_certificate_public_name_is_abbreviated():
     assert _short_name("María Fernanda Pérez") == "María P."
     assert _short_name("Carlos") == "Carlos"
     assert _short_name("") == ""
+
+
+def test_production_refuses_default_certificate_salt(monkeypatch):
+    monkeypatch.setattr(config, "ENV", "production")
+    monkeypatch.setattr(config, "CERT_SALT", "dev-salt")
+    with pytest.raises(HTTPException) as exc:
+        issue(CertIn(name="Persona de prueba"), {"id": "user-test", "verified": True})
+    assert exc.value.status_code == 503

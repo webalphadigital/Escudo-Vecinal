@@ -26,7 +26,7 @@ Base: `/api`. Errores: `{ "message": "..." }`. 401 = sesión inválida; 403 = cu
 ## Certificados de participación
 - `GET /certificate` → estado de emisión y elegibilidad.
 - `POST /certificate` `{name}` → emite un certificado de participación al completar todos los módulos. No es una acreditación oficial. En producción se bloquea la emisión si `CERT_SALT=dev-salt`.
-- `GET /certificate/verify/{code}` es público y limitado por IP: `{valid,type,issued_at,name}`. El nombre se abrevia como primer nombre e inicial; no devuelve datos de cuenta. Tipo: `participación`.
+- `GET /certificate/verify/{code}` es público y limitado por IP: `{valid,type,issued_at,name}`. El nombre se abrevia como primer nombre e inicial del último apellido; no devuelve datos de cuenta. Tipo: `participación`.
 
 ## Municipio
 - `GET /municipality/metrics?from=ISO_DATETIME&to=ISO_DATETIME` requiere sesión verificada y habilitación institucional activa.
@@ -41,3 +41,6 @@ Base: `/api`. Errores: `{ "message": "..." }`. 401 = sesión inválida; 403 = cu
 ## Pendientes conocidos
 - El frontend invoca `GET /campaigns/resolve`, pero ese endpoint no está implementado. Queda documentado como pendiente; no se agrega en este cambio.
 - Las migraciones SQL 003, 004 y 005 se preparan en el repositorio, pero deben revisarse y aplicarse manualmente en un entorno controlado. No se ejecutaron.
+
+## Validación local
+Desde `backend/apps/api`: `pip install -r requirements-dev.txt`, `pytest -q` y `pip-audit -r requirements.txt`. Estos comandos deben ejecutarse en el entorno del proyecto antes de aprobar el cambio.

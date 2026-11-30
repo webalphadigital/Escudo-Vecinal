@@ -20,6 +20,7 @@ def test_expected_api_routers_are_registered():
     assert "/api/certificate" in paths
     assert "/api/certificate/verify/{code}" in paths
     assert "/api/municipality/metrics" in paths
+    assert "/api/campaigns/resolve" not in paths
 
 
 def test_cors_allows_escudo_vecinal_vercel_preview():
