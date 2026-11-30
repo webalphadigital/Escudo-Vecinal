@@ -31,7 +31,8 @@ def _cert(uid: str):
 def _out(c: dict) -> dict:
     tx = c.get("tx_hash")
     return {
-        "issued": True, "eligible": False, "name": c["name"], "code": c["code"], "tx_hash": tx,
+        "issued": True, "eligible": False, "type": "participación",
+        "name": c["name"], "code": c["code"], "tx_hash": tx,
         "explorer_url": f"{config.EXPLORER_TX_URL}{tx}" if tx and config.EXPLORER_TX_URL else None,
     }
 
@@ -40,7 +41,7 @@ def _short_name(name: str) -> str:
     parts = [part for part in (name or "").strip().split() if part]
     if not parts:
         return ""
-    return parts[0] + (f" {parts[1][0].upper()}." if len(parts) > 1 else "")
+    return parts[0] + (f" {parts[-1][0].upper()}." if len(parts) > 1 else "")
 
 
 @router.get("")
