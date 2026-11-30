@@ -70,10 +70,11 @@ function loadExpandedModules(base){
   return expanded.concat(base.filter(function(m){return ids.indexOf(String(m.id))<0}));
  });
 }
+function moduleArtwork(id){var map={banco:"modulo-banco.svg",wapp:"modulo-whatsapp.svg",compras:"modulo-compras.svg",acoso:"modulo-ciberacoso.svg",billeteras_qr:"modulo-billeteras-qr.svg",identidad_digital:"modulo-identidad-digital.svg",correos_fraudulentos:"modulo-correos.svg",ofertas_laborales_falsas:"modulo-ofertas.svg",enlaces_sospechosos:"modulo-enlaces.svg"};return "assets/photos/"+(map[String(id||"").toLowerCase()]||"hero-comunidad.svg")}
 function renderMods(){var h=$("mods");h.innerHTML="";
  if(!mods.length)h.innerHTML='<p class="note">No hay módulos disponibles por ahora.</p>';
  mods.forEach(function(m,ix){var b=document.createElement("button");b.className="mod"+(m.done?" is-done":"");b.type="button";b.setAttribute("aria-label",m.t+(m.done?", módulo completado":", abrir módulo"));
- b.innerHTML='<span class="mod-media"><span class="mod-num">Módulo '+(ix+1)+'</span>'+(m.done?'<span class="mod-done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Completado</span>':'')+'</span><span class="mod-body"><h3>'+esc(m.t)+'</h3>'+(m.s?'<span class="seal">'+esc(m.s)+'</span>':'')+'<span class="mod-meta"><span class="t"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>5 min</span><span class="go">'+(m.done?"Repasar":"Comenzar")+'<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>';
+ b.innerHTML='<span class="mod-media"><img class="mod-art" src="'+moduleArtwork(m.id)+'" alt="" loading="lazy" width="480" height="300"><span class="mod-num">Módulo '+(ix+1)+'</span>'+(m.done?'<span class="mod-done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Completado</span>':'')+'</span><span class="mod-body"><h3>'+esc(m.t)+'</h3>'+(m.s?'<span class="seal">'+esc(m.s)+'</span>':'')+'<span class="mod-meta"><span class="t"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>5 min</span><span class="go">'+(m.done?"Repasar":"Comenzar")+'<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>';
  b.onclick=function(){openL(m)};h.appendChild(b)});
  var n=mods.filter(function(m){return m.done}).length,t=mods.length;
  $("pfill").style.width=(t?n/t*100:0)+"%";$("pbar").setAttribute("aria-valuenow",n);$("pbar").setAttribute("aria-valuemax",t);
@@ -100,7 +101,7 @@ function showLesson(m,msg){var l=$("lesson");
  }).join("")+'</ol>':'<p>Este módulo todavía no tiene contenido.</p>';
  var related=relatedSimulation(m);
  var practice=related>=0?'<div class="row"><button class="btn ghost" id="practiceRelated" type="button">Practicar una situación relacionada</button></div>':"";
- l.innerHTML='<div class="lesson"><div class="lesson-head"><span class="lesson-photo-empty" aria-hidden="true"></span><div><span class="eyebrow">Módulo de 5 minutos</span><h3>'+esc(m.t)+'</h3></div></div><div class="lesson-body">'+lessonHtml
+ l.innerHTML='<div class="lesson"><div class="lesson-head"><img class="lesson-img" src="'+moduleArtwork(m.id)+'" alt="" width="480" height="300" loading="lazy"><div><span class="eyebrow">Módulo de 5 minutos</span><h3>'+esc(m.t)+'</h3></div></div><div class="lesson-body">'+lessonHtml
  +(m.ref?'<div class="ref"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><div>'+esc(m.ref)+'</div></div>':'')+(msg?'<p class="note" role="alert">'+esc(msg)+'</p>':'')+practice
  +'<div class="row"><button class="btn" id="mk">'+(m.done?"Ya completado":"Marcar como completado")+'</button><button class="btn ghost" id="cl">Cerrar</button></div></div></div>';
  if(related>=0){$("practiceRelated").onclick=function(){si=related;showS();$("practica").scrollIntoView({behavior:"smooth",block:"start"})}}
