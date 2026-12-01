@@ -72,3 +72,8 @@ def test_metrics_rejects_one_sided_date_range():
     with pytest.raises(HTTPException) as exc:
         _window(datetime(2026, 11, 23, tzinfo=timezone.utc), None)
     assert exc.value.status_code == 422
+
+def test_metrics_rejects_unbounded_all_time_query():
+    with pytest.raises(HTTPException) as exc:
+        _window(None, None)
+    assert exc.value.status_code == 422
