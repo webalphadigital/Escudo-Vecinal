@@ -55,8 +55,8 @@ def status(user: dict = Depends(get_current_user)):
 
 @router.post("")
 def issue(body: CertIn, user: dict = Depends(require_verified)):
-    if config.ENV == "production" and config.CERT_SALT == "dev-salt":
-        raise HTTPException(503, "La emisión de certificados está deshabilitada por configuración.")
+    if config.CERT_SALT == "dev-salt" or len(config.CERT_SALT) < 32:
+        raise HTTPException(503, "La emisión de certificados está deshabilitada: configurá CERT_SALT con un secreto aleatorio de al menos 32 caracteres.")
     if _cert(user["id"]):
         raise HTTPException(409, "Ya emitiste tu certificado.")
     total = _modules_total()
