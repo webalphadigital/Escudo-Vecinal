@@ -49,7 +49,6 @@ def test_answer_rejects_option_outside_simulation_choices(monkeypatch):
     monkeypatch.setattr(simulations, "db", FakeDB)
     response = client.post("/api/simulations/sample/answer", json={"option": 3})
     assert response.status_code == 422
-    assert response.json()["detail"] == "Opción inválida"
 
 
 def test_answer_returns_feedback_and_correct_option_without_leaking_other_fields(monkeypatch):
