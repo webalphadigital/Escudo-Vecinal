@@ -24,7 +24,7 @@ RULES = [
     ("link", 2, re.compile(r"(https?://|www\.|bit\.ly|tinyurl|\.(net|xyz|top|click|info|shop)\b)", re.I), "Incluye un enlace"),
     ("banco", 2, re.compile(r"(banco|mercado ?pago|afip|arca|anses|correo argentino|brubank|ual[aá]|naranja)", re.I), "Menciona una entidad financiera o institución"),
     ("premio", 2, re.compile(r"(premio|ganaste|ganador|gratis|\d+ ?gb|sorteo)", re.I), "Ofrece un premio o beneficio inesperado"),
-    ("dinero", 2, re.compile(r"(transfer|dep[oó]sito|\bcbu\b|se[nñ]a\b|prest[aá]me|plata)", re.I), "Pide dinero o una transferencia"),
+    ("dinero", 2, re.compile(r"(transfer(?:encia|ime|ir|í)?|dep[oó]sit(?:á|ar|o)|\bcbu\b|se[nñ]a\b|prest[aá]me|enviame (?:dinero|plata)|mandame (?:dinero|plata)|pago por adelantado)", re.I), "Pide dinero o una transferencia"),
     ("familiar", 2, re.compile(r"(n[uú]mero nuevo|cambi[eé] de (celular|n[uú]mero|tel[eé]fono)|hola (mam[aá]|pap[aá]|hijo|hija))", re.I), "Se hace pasar por un familiar"),
     ("compras", 1, re.compile(r"(marketplace|vendedor|comprador|env[ií]o|mercado ?libre)", re.I), "Habla de una compra o venta online"),
     ("laboral", 2, re.compile(r"(oferta laboral|propuesta laboral|vacante|empleo remoto|trabajo remoto|seleccionad[oa] para el puesto|pag(?:ar|á) (?:una )?(?:inscripci[oó]n|capacitaci[oó]n)|dep[oó]sito para (?:postular|ingresar)|(?=.*(?:trabajo|empleo|vacante|puesto|postulaci[oó]n))(?=.*(?:inscripci[oó]n|dep[oó]sit(?:á|ar|o))))", re.I), "Presenta una oferta laboral que requiere verificación"),
