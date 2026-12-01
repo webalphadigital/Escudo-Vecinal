@@ -27,7 +27,7 @@ RULES = [
     ("dinero", 2, re.compile(r"(transfer|dep[oó]sito|\bcbu\b|se[nñ]a\b|prest[aá]me|plata)", re.I), "Pide dinero o una transferencia"),
     ("familiar", 2, re.compile(r"(n[uú]mero nuevo|cambi[eé] de (celular|n[uú]mero|tel[eé]fono)|hola (mam[aá]|pap[aá]|hijo|hija))", re.I), "Se hace pasar por un familiar"),
     ("compras", 1, re.compile(r"(marketplace|vendedor|comprador|env[ií]o|mercado ?libre)", re.I), "Habla de una compra o venta online"),
-    ("laboral", 2, re.compile(r"(oferta laboral|propuesta laboral|vacante|empleo remoto|trabajo remoto|seleccionad[oa] para el puesto|pag(?:ar|á) (?:una )?(?:inscripci[oó]n|capacitaci[oó]n)|dep[oó]sito para (?:postular|ingresar))", re.I), "Presenta una oferta laboral que requiere verificación"),
+    ("laboral", 2, re.compile(r"(oferta laboral|propuesta laboral|vacante|empleo remoto|trabajo remoto|seleccionad[oa] para el puesto|pag(?:ar|á) (?:una )?(?:inscripci[oó]n|capacitaci[oó]n)|dep[oó]sito para (?:postular|ingresar)|(?=.*(?:trabajo|empleo|vacante|puesto|postulaci[oó]n))(?=.*(?:inscripci[oó]n|dep[oó]sit(?:á|ar|o))))", re.I), "Presenta una oferta laboral que requiere verificación"),
     ("paquete", 1, re.compile(r"(paquete|entrega|env[ií]o retenido|aduana|seguimiento de pedido|no se pudo entregar)", re.I), "Menciona una entrega o paquete"),
     ("correo", 2, re.compile(r"(remitente|de:|from:|adjunto|factura vencida|verific[aá] tu cuenta|cuenta bloqueada|correo electr[oó]nico)", re.I), "Puede intentar suplantar una entidad por correo"),
 ]
