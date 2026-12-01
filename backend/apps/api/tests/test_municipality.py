@@ -39,3 +39,10 @@ def test_production_refuses_default_certificate_salt(monkeypatch):
     with pytest.raises(HTTPException) as exc:
         issue(CertIn(name="Persona de prueba"), {"id": "user-test", "verified": True})
     assert exc.value.status_code == 503
+
+def test_certificate_refuses_missing_or_short_salt(monkeypatch):
+    monkeypatch.setattr(config, "ENV", "development")
+    monkeypatch.setattr(config, "CERT_SALT", "short")
+    with pytest.raises(HTTPException) as exc:
+        issue(CertIn(name="Persona de prueba"), {"id": "user-test", "verified": True})
+    assert exc.value.status_code == 503
