@@ -1,5 +1,7 @@
 from app.services.analyzer import analyze, merge
 
+# Regression coverage for common benign money phrases and job-deposit scams.
+
 
 def test_banco_codigo_es_alto():
     r = analyze("Soy del banco, pasame el código")
