@@ -70,7 +70,7 @@ function loadExpandedModules(base){
   return expanded.concat(base.filter(function(m){return ids.indexOf(String(m.id))<0}));
  });
 }
-function moduleArtwork(id){var map={banco:"modulo-banco.svg",wapp:"modulo-whatsapp.svg",compras:"modulo-compras.svg",acoso:"modulo-ciberacoso.svg",billeteras_qr:"modulo-billeteras-qr.svg",identidad_digital:"modulo-identidad-digital.svg",correos_fraudulentos:"modulo-correos.svg",ofertas_laborales_falsas:"modulo-ofertas.svg",enlaces_sospechosos:"modulo-enlaces.svg"};return "assets/photos/"+(map[String(id||"").toLowerCase()]||"hero-comunidad.svg")}
+function moduleArtwork(id){var map={banco:"mod-banca-pro.svg",wapp:"mod-mensajes-pro.svg",compras:"mod-compras-pro.svg",acoso:"mod-acoso-pro.svg",billeteras_qr:"mod-qr-pro.svg",identidad_digital:"mod-identidad-pro.svg",correos_fraudulentos:"mod-correo-pro.svg",ofertas_laborales_falsas:"mod-empleo-pro.svg",enlaces_sospechosos:"mod-enlaces-pro.svg"};return "assets/photos/"+(map[String(id||"").toLowerCase()]||"hero-comunidad.svg")}
 function renderMods(){var h=$("mods");h.innerHTML="";
  if(!mods.length)h.innerHTML='<p class="note">No hay módulos disponibles por ahora.</p>';
  mods.forEach(function(m,ix){var b=document.createElement("button");b.className="mod"+(m.done?" is-done":"");b.type="button";b.setAttribute("aria-label",m.t+(m.done?", módulo completado":", abrir módulo"));
