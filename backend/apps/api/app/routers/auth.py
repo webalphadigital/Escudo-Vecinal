@@ -155,11 +155,9 @@ def forgot_password(body: RecoveryRequestIn):
 @router.post("/reset-password", dependencies=[Depends(limiter(5, 60))])
 def reset_password(body: RecoveryLinkIn):
     try:
-        verified = auth_client().auth.get_user(body.access_token)
-        user = verified.user
-        if not user or not user.id:
-            raise ValueError("Recovery access token did not return a user")
-        db().auth.admin.update_user_by_id(user.id, {"password": body.password})
+        recovery_client = auth_client()
+        recovery_client.auth.set_session(body.access_token, body.refresh_token)
+        recovery_client.auth.update_user({"password": body.password})
     except Exception as exc:
         logger.warning("Password recovery link failed (%s)", type(exc).__name__)
         raise HTTPException(400, "El enlace no es válido o venció. Solicitá uno nuevo e intentá otra vez.")
