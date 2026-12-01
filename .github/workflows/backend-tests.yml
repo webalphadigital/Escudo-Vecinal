@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - "monorepo/**"
+      - "fix/**"
     paths:
       - "backend/apps/api/**"
       - ".github/workflows/backend-tests.yml"
