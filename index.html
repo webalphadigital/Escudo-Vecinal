@@ -820,7 +820,7 @@ function authScreen(n,o){o=o||{};var b=$("aBody");
   $("aTitle").textContent="Recuperar contraseña";
   b.innerHTML='<form id="fForgot" novalidate><p class="sub">Ingresá el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.</p><label class="lbl" for="fe">Email</label><input class="field" id="fe" type="email" autocomplete="email" value="'+esc(o.email||"")+'"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Enviar código</button><button class="btn ghost" type="button" id="aBack">Volver a ingresar</button></div></form>';
   $("aBack").onclick=function(){authScreen("log",{email:$("fe").value.trim()})};
-  $("fForgot").onsubmit=function(ev){ev.preventDefault();var email=$("fe").value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){setErr("Ingresá un email válido.");return}
+  $("fForgot").onsubmit=function(ev){ev.preventDefault();var email=$("fe").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setErr("Ingresá un email válido.");return}
    setErr("");$("aGo").disabled=true;
    api("/auth/forgot-password",{method:"POST",body:JSON.stringify({email:email})}).then(function(r){pendEmail=email;authScreen("reset",{email:email,note:r.message||"Si la cuenta existe, recibirás un código por correo."})}).catch(function(x){$("aGo").disabled=false;setErr(x.message||"No pudimos enviar el código.")})};
   return
