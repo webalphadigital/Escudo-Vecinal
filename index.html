@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escudo Vecinal</title>
-<meta name="description" content="Aprendé a reconocer estafas digitales en módulos de 5 minutos, practicá con mensajes simulados y verificá mensajes sospechosos. Gratis y abierta a todas las personas.">
+<meta name="description" content="Aprendé a reconocer estafas digitales con módulos breves, simulaciones y un verificador de mensajes sospechosos. Los mensajes que escribís no se guardan.">
 <meta name="theme-color" content="#031451">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z' fill='%231478F0'/%3E%3Cpath d='M10.5 16.5l4 4 7.5-8.5' fill='none' stroke='%2322D3EE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    Escudo Vecinal — sistema de diseño
@@ -29,8 +29,8 @@
   --sh-sm:0 1px 2px rgba(7,26,68,.06),0 1px 3px rgba(7,26,68,.05);
   --sh-md:0 8px 24px rgba(7,26,68,.08),0 2px 6px rgba(7,26,68,.04);
   --sh-lg:0 24px 60px rgba(3,20,81,.18);
-  --font-head:"Plus Jakarta Sans","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -95,9 +95,10 @@ a{color:var(--blue-600)}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center}
 .eyebrow-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:600;color:#DCE9FF}
 .eyebrow-pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan-400);box-shadow:0 0 0 4px rgba(34,211,238,.22)}
-.hero h1{color:#fff;font-size:clamp(30px,4.2vw,45px);font-weight:800;letter-spacing:-.03em;margin:20px 0 18px;line-height:1.05}
+.hero-motto{margin:0 0 12px;color:#DCE9FF;font:400 clamp(15px,1.5vw,18px)/1.2 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:clamp(30px,4.2vw,45px);font-weight:400;letter-spacing:-.02em;margin:20px 0 18px;line-height:1.12}
 .hero h1 .grad{background:linear-gradient(90deg,var(--cyan-400),#8FA8FF 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{color:rgba(226,236,255,.86);font-size:clamp(16.5px,1.6vw,19px);max-width:54ch;line-height:1.65}
+.hero .lead{color:rgba(226,236,255,.86);font-family:Arial,Helvetica,sans-serif;font-size:clamp(16.5px,1.6vw,19px);max-width:54ch;line-height:1.65}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:30px 0 0;color:#CFE0FF;font-size:14.5px;font-weight:550}
 .trust li{display:flex;align-items:center;gap:8px}
@@ -420,14 +421,13 @@ details{margin-top:12px}
  <section class="hero">
   <div class="container hero-grid">
    <div class="hero-copy">
-    <span class="eyebrow-pill"><i></i>Prevención digital gratuita · Abierta a todas las personas</span>
-    <h1>App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos. Nada de lo que escribas se guarda.</h1>
+    <p class="hero-motto">APRENDÉ · PREVENÍ · PROTEGÉ</p>
+    <h1>Aprendé a reconocer estafas digitales, practicá con mensajes simulados y verificá mensajes sospechosos. Los mensajes que escribís no se guardan.</h1>
     <div class="cta-row">
      <a class="btn lg light" href="#verificador" data-go="verificador">Verificar un mensaje <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
      <a class="btn lg outline-light" href="#modulos" data-go="modulos">Ver los módulos</a>
     </div>
     <ul class="trust">
-     <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gratis</li>
      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Módulos de 5 minutos</li>
      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Simulaciones y verificador</li>
     </ul>
@@ -552,7 +552,7 @@ details{margin-top:12px}
    </div>
   </section>
 
-  <div class="pitch"><p>Escudo Vecinal. App gratuita para aprender a reconocer estafas en módulos de 5 minutos, practicar con mensajes simulados y verificar mensajes sospechosos. Nada de lo que escribas se guarda.</p></div>
+  <div class="pitch"><p>Escudo Vecinal. Aprendé a reconocer estafas digitales, practicá con mensajes simulados y verificá mensajes sospechosos. Los mensajes que escribís no se guardan.</p></div>
 
   <div class="help"><span class="hi" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><div>Si ya te estafaron, contactá de inmediato a tu banco o proveedor por sus canales oficiales, solicitá el bloqueo de los medios comprometidos y realizá la denuncia ante la autoridad competente de tu jurisdicción. Escudo Vecinal orienta, pero no reemplaza a las autoridades.</div></div>
 
@@ -816,9 +816,29 @@ function authScreen(n,o){o=o||{};var b=$("aBody");
  if(n==="check"){$("aTitle").textContent="Revisá tu email";
   b.innerHTML='<div class="lesson"><div class="lesson-body"><h3 style="margin-bottom:10px">Te enviamos un email</h3><p>'+esc(o.message||"Te enviamos un email para confirmar tu cuenta.")+'</p><p><b>'+esc(pendEmail)+'</b></p><p class="note">Abrí el link del mail para verificar tu cuenta. Si no lo ves, mirá en la carpeta de spam.</p><p class="note" id="aMsg" role="status"></p><div class="row"><button class="btn" id="aRe">Reenviar email</button><button class="btn ghost" id="aLg">Ya verifiqué mi cuenta</button></div></div></div>';
   $("aRe").onclick=function(){resend(pendEmail,$("aRe"),$("aMsg"))};$("aLg").onclick=function(){authScreen("log",{email:pendEmail})};return}
+ if(n==="forgot"){
+  $("aTitle").textContent="Recuperar contraseña";
+  b.innerHTML='<form id="fForgot" novalidate><p class="sub">Ingresá el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.</p><label class="lbl" for="fe">Email</label><input class="field" id="fe" type="email" autocomplete="email" value="'+esc(o.email||"")+'"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Enviar código</button><button class="btn ghost" type="button" id="aBack">Volver a ingresar</button></div></form>';
+  $("aBack").onclick=function(){authScreen("log",{email:$("fe").value.trim()})};
+  $("fForgot").onsubmit=function(ev){ev.preventDefault();var email=$("fe").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setErr("Ingresá un email válido.");return}
+   setErr("");$("aGo").disabled=true;
+   api("/auth/forgot-password",{method:"POST",body:JSON.stringify({email:email})}).then(function(r){pendEmail=email;authScreen("reset",{email:email,note:r.message||"Si la cuenta existe, recibirás un código por correo."})}).catch(function(x){$("aGo").disabled=false;setErr(x.message||"No pudimos enviar el código.")})};
+  return
+ }
+ if(n==="reset"){
+  $("aTitle").textContent="Crear nueva contraseña";
+  b.innerHTML=(o.note?'<div class="fb" role="status">'+esc(o.note)+'</div>':'')+'<form id="fReset" novalidate><label class="lbl" for="rc">Código recibido por email</label><input class="field" id="rc" autocomplete="one-time-code"><label class="lbl" for="rpw">Nueva contraseña (mínimo 8 caracteres)</label><input class="field" id="rpw" type="password" autocomplete="new-password"><label class="lbl" for="rpc">Repetir contraseña</label><input class="field" id="rpc" type="password" autocomplete="new-password"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Actualizar contraseña</button><button class="btn ghost" type="button" id="aBack">Volver a ingresar</button></div></form>';
+  $("aBack").onclick=function(){authScreen("log",{email:o.email||pendEmail})};
+  $("fReset").onsubmit=function(ev){ev.preventDefault();var code=$("rc").value.trim(),pw=$("rpw").value,confirm=$("rpc").value,email=o.email||pendEmail;
+   if(!code){setErr("Ingresá el código recibido por email.");return}if(pw.length<8){setErr("La contraseña debe tener al menos 8 caracteres.");return}if(pw!==confirm){setErr("Las contraseñas no coinciden.");return}
+   setErr("");$("aGo").disabled=true;
+   api("/auth/verify-recovery-otp",{method:"POST",body:JSON.stringify({email:email,token:code,password:pw})}).then(function(r){authScreen("log",{email:email,note:r.message||"Contraseña actualizada. Iniciá sesión con tu nueva contraseña."})}).catch(function(x){$("aGo").disabled=false;setErr(x.message||"El código no es válido o venció. Solicitá uno nuevo.")})};
+  return
+ }
  $("aTitle").textContent="Iniciar sesión";
- b.innerHTML=(o.note?'<div class="fb" style="margin-bottom:6px" role="status">'+esc(o.note)+'</div>':'')+'<form id="fLog" novalidate><label class="lbl" for="le">Email</label><input class="field" id="le" type="email" autocomplete="email" value="'+esc(o.email||"")+'"><label class="lbl" for="lp">Contraseña</label><input class="field" id="lp" type="password" autocomplete="current-password"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Iniciar sesión</button><button class="btn ghost" type="button" id="aSw">Crear cuenta</button></div></form>';
+ b.innerHTML=(o.note?'<div class="fb" style="margin-bottom:6px" role="status">'+esc(o.note)+'</div>':'')+'<form id="fLog" novalidate><label class="lbl" for="le">Email</label><input class="field" id="le" type="email" autocomplete="email" value="'+esc(o.email||"")+'"><label class="lbl" for="lp">Contraseña</label><input class="field" id="lp" type="password" autocomplete="current-password"><p class="note" id="aErr" role="alert"></p><div class="row"><button class="btn" id="aGo" type="submit">Iniciar sesión</button><button class="btn ghost" type="button" id="aSw">Crear cuenta</button></div><button class="btn ghost" id="aForgot" type="button" style="margin-top:10px;padding-left:0">¿Olvidaste tu contraseña?</button></form>';
  $("aSw").onclick=function(){authScreen("reg")};
+ $("aForgot").onclick=function(){authScreen("forgot",{email:$("le").value.trim()})};
  $("fLog").onsubmit=function(ev){ev.preventDefault();var email=$("le").value.trim(),pw=$("lp").value;
   if(!email||!pw){setErr("Ingresá tu email y tu contraseña.");return}
   setErr("");$("aGo").disabled=true;
