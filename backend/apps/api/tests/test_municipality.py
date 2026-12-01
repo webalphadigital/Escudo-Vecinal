@@ -50,6 +50,8 @@ def test_certificate_refuses_missing_or_short_salt(monkeypatch):
 from datetime import datetime, timezone
 from app.routers.municipality import _window
 
+# Protect institutional aggregates against date-range differencing.
+
 
 def test_metrics_accept_only_one_complete_utc_calendar_week():
     start = datetime(2026, 11, 23, tzinfo=timezone.utc)
