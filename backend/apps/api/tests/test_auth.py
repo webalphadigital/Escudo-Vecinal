@@ -113,3 +113,42 @@ def test_login_rejects_unverified_user(monkeypatch):
     })
     assert response.status_code == 403
     assert "verificada" in response.json()["message"]
+
+
+def test_forgot_password_uses_requested_portal_redirect(monkeypatch):
+    calls = []
+    class Auth:
+        def reset_password_for_email(self, email, options):
+            calls.append((email, options))
+    monkeypatch.setattr(auth, "auth_client", lambda: SimpleNamespace(auth=Auth()))
+    response = client.post("/api/auth/forgot-password", json={
+        "email": "vecino@example.com", "portal": "citizen",
+    })
+    assert response.status_code == 200
+    assert calls[0][1]["redirect_to"].endswith("/vecinos.html?reset=1")
+
+
+def test_reset_password_requires_recovery_session(monkeypatch):
+    calls = []
+    class Auth:
+        def set_session(self, access_token, refresh_token):
+            calls.append(("session", access_token, refresh_token))
+        def update_user(self, attributes):
+            calls.append(("update", attributes))
+    monkeypatch.setattr(auth, "auth_client", lambda: SimpleNamespace(auth=Auth()))
+    response = client.post("/api/auth/reset-password", json={
+        "access_token": "a" * 24,
+        "refresh_token": "r" * 24,
+        "password": "NuevaClaveSegura123",
+    })
+    assert response.status_code == 200
+    assert calls[0] == ("session", "a" * 24, "r" * 24)
+    assert calls[1] == ("update", {"password": "NuevaClaveSegura123"})
+
+
+def test_reset_password_rejects_missing_refresh_token():
+    response = client.post("/api/auth/reset-password", json={
+        "access_token": "a" * 24,
+        "password": "NuevaClaveSegura123",
+    })
+    assert response.status_code == 422
