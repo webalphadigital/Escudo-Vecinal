@@ -23,15 +23,21 @@ def test_expected_api_routers_are_registered():
     assert "/api/campaigns/resolve" not in paths
 
 
-def test_cors_allows_escudo_vecinal_vercel_preview():
+def test_cors_allows_only_configured_production_origin():
+    response = client.options("/api/health", headers={
+        "Origin": "https://escudo-vecinal-pi.vercel.app",
+        "Access-Control-Request-Method": "GET",
+    })
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://escudo-vecinal-pi.vercel.app"
+
+
+def test_cors_rejects_unconfigured_vercel_preview_origin():
     response = client.options("/api/health", headers={
         "Origin": "https://escudo-vecinal-git-monorepo-escudo-vecinal-preview.vercel.app",
         "Access-Control-Request-Method": "GET",
     })
-    assert response.status_code == 200
-    assert response.headers["access-control-allow-origin"] == (
-        "https://escudo-vecinal-git-monorepo-escudo-vecinal-preview.vercel.app"
-    )
+    assert "access-control-allow-origin" not in response.headers
 
 
 def test_cors_rejects_untrusted_origin():
