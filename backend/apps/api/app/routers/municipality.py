@@ -58,7 +58,7 @@ def _audit(user: dict, municipality: str, endpoint: str) -> None:
 
 def _window(from_value: Optional[datetime], to_value: Optional[datetime]):
     if (from_value is None) != (to_value is None):
-        raise HTTPException(422, "Enviá from y to juntos, o ninguno para consultar todo el período.")
+        raise HTTPException(422, "Enviá from y to para consultar una semana completa.")
     if from_value is None:
         raise HTTPException(422, "Seleccioná una semana calendario completa para consultar los indicadores.")
     if from_value.tzinfo is None:
