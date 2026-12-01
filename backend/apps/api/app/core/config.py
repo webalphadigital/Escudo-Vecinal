@@ -16,7 +16,7 @@ FRONTEND_URL = os.environ.get("FRONTEND_URL", "https://escudo-vecinal-pi.vercel.
 CORS_ORIGINS = _list(os.environ.get("CORS_ORIGINS", f"{FRONTEND_URL},http://127.0.0.1:3000,http://localhost:3000"))
 CORS_ORIGIN_REGEX = os.environ.get(
     "CORS_ORIGIN_REGEX",
-    r"https://escudo-vecinal(?:-[a-z0-9-]+)?\.vercel\.app",
+    "",
 )
 
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
