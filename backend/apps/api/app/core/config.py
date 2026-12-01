@@ -14,10 +14,7 @@ SUPABASE_SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
 
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "https://escudo-vecinal-pi.vercel.app").rstrip("/")
 CORS_ORIGINS = _list(os.environ.get("CORS_ORIGINS", f"{FRONTEND_URL},http://127.0.0.1:3000,http://localhost:3000"))
-CORS_ORIGIN_REGEX = os.environ.get(
-    "CORS_ORIGIN_REGEX",
-    "",
-)
+CORS_ORIGIN_REGEX = os.environ.get("CORS_ORIGIN_REGEX") or None
 
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
 RESEND_FROM = os.environ.get("RESEND_FROM", "Escudo Vecinal <onboarding@resend.dev>")
