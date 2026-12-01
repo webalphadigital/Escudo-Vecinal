@@ -15,7 +15,7 @@
  $("logout").addEventListener("click",signOut);
  function periodDates(){var v=$("period").value;if(v==="all")return null;var days=Number(v),to=new Date(),from=new Date(to.getTime()-days*86400000);return{from:from.toISOString(),to:to.toISOString()}}
  function setStatus(message){$("metricsStatus").textContent=message||""}
- function chart(title,rows){if(!rows.length)return "";var max=Math.max.apply(null,rows.map(function(x){return Number(x.value)||0}));return '<section class="chart"><h3>'+esc(title)+'</h3>'+rows.map(function(x){var n=Number(x.value)||0,w=max?Math.max(2,n/max*100):0;return '<div class="hbar"><span>'+esc(x.name)+'</span><div class="t"><i style="width:'+w+'%"></i></div><b>'+fmt(n)+'</b></div>'}).join("")+'</section>'}
+ function chart(title,rows,suffix){if(!rows.length)return "";var max=Math.max.apply(null,rows.map(function(x){return Number(x.value)||0}));return '<section class="chart"><h3>'+esc(title)+'</h3>'+rows.map(function(x){var n=Number(x.value)||0,w=max?Math.max(2,n/max*100):0;return '<div class="hbar"><span>'+esc(x.name)+'</span><div class="t"><i style="width:'+w+'%"></i></div><b>'+fmt(n)+(suffix||"")+'</b></div>'}).join("")+'</section>'}
  function comparison(data){var c=data.comparison||{},labels={simulations:"Simulaciones",verifications:"Verificaciones",detection_rate:"Tasa de aciertos"},html="";
  Object.keys(labels).forEach(function(k){var x=c[k];if(!x||x.current==null||x.previous==null)return;var delta=Number(x.change)||0,sign=delta>0?"+":"";html+='<div class="comparison-item"><strong>'+sign+fmt(delta)+(k==="detection_rate"?" puntos":"")+'</strong><span>'+labels[k]+': período actual '+fmt(x.current)+' · anterior '+fmt(x.previous)+'</span></div>'});
  return html?'<h3>Comparación con el período anterior</h3><div class="comparison-grid">'+html+'</div>':""}
@@ -23,7 +23,7 @@
  [["Simulaciones realizadas",data.simulations],["Verificaciones realizadas",data.verifications],["Tasa de aciertos",data.detection_rate==null?null:data.detection_rate+"%"]].forEach(function(x){if(x[1]==null)return;cards.push('<div class="kpi"><b>'+esc(typeof x[1]==="number"?fmt(x[1]):x[1])+'</b><span>'+esc(x[0])+'</span></div>')});
  if(cards.length)h+='<div class="kpis">'+cards.join("")+'</div>';
  var scams=Array.isArray(data.scam_types)?data.scam_types.map(function(x){return{name:x.name,value:x.value}}):[];
- if(scams.length)h+=chart("Categorías de consultas agregadas",scams);
+ if(scams.length)h+=chart("Distribución porcentual de categorías de consultas",scams,"%");
  var modules=Array.isArray(data.modules)?data.modules.map(function(x){return{name:x.title||x.id,value:x.completed}}):[];
  if(modules.length)h+=chart("Módulos completados (datos agregados)",modules);
  h+=comparison(data);
