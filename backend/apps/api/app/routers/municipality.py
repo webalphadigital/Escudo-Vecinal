@@ -57,12 +57,24 @@ def _audit(user: dict, municipality: str, endpoint: str) -> None:
 
 
 def _window(from_value: Optional[datetime], to_value: Optional[datetime]):
-    if from_value and from_value.tzinfo is None:
+    if (from_value is None) != (to_value is None):
+        raise HTTPException(422, "Enviá from y to juntos, o ninguno para consultar todo el período.")
+    if from_value is None:
+        return None, None
+    if from_value.tzinfo is None:
         from_value = from_value.replace(tzinfo=timezone.utc)
-    if to_value and to_value.tzinfo is None:
+    if to_value.tzinfo is None:
         to_value = to_value.replace(tzinfo=timezone.utc)
-    if from_value and to_value and from_value >= to_value:
-        raise HTTPException(422, "El parámetro from debe ser anterior a to.")
+    # Only one completed UTC calendar week can be queried. This prevents
+    # arbitrary overlapping date ranges from being used for differencing attacks.
+    if from_value.utcoffset() != timedelta(0) or to_value.utcoffset() != timedelta(0):
+        raise HTTPException(422, "El período debe estar expresado en UTC.")
+    if from_value.weekday() != 0 or to_value.weekday() != 0:
+        raise HTTPException(422, "Las consultas deben comenzar y terminar un lunes a las 00:00 UTC.")
+    if from_value.time().isoformat() != "00:00:00" or to_value.time().isoformat() != "00:00:00":
+        raise HTTPException(422, "Las consultas deben comenzar y terminar a las 00:00 UTC.")
+    if to_value - from_value != timedelta(days=7):
+        raise HTTPException(422, "Solo se permite consultar una semana calendario completa.")
     return from_value, to_value
 
 
