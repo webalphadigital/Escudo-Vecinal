@@ -39,3 +39,102 @@ def test_production_refuses_default_certificate_salt(monkeypatch):
     with pytest.raises(HTTPException) as exc:
         issue(CertIn(name="Persona de prueba"), {"id": "user-test", "verified": True})
     assert exc.value.status_code == 503
+
+
+def test_authorized_municipality_uses_active_database_grant_not_user_metadata(monkeypatch):
+    from app.routers import municipality
+
+    calls = []
+
+    class Query:
+        def select(self, value):
+            calls.append(("select", value))
+            return self
+
+        def eq(self, key, value):
+            calls.append(("eq", key, value))
+            return self
+
+        def limit(self, value):
+            calls.append(("limit", value))
+            return self
+
+        def execute(self):
+            class Result:
+                data = [{"municipality": "San Salvador de Jujuy", "role": "viewer"}]
+            return Result()
+
+    class Client:
+        def table(self, name):
+            calls.append(("table", name))
+            return Query()
+
+    monkeypatch.setattr(municipality, "db", lambda: Client())
+    user = {
+        "id": "auth-user-123",
+        "verified": True,
+        "municipality": "Municipio falsificado desde metadata",
+    }
+
+    assert municipality._authorized_municipality(user) == "San Salvador de Jujuy"
+    assert ("eq", "user_id", "auth-user-123") in calls
+    assert ("eq", "active", True) in calls
+    assert ("table", "municipality_admins") in calls
+
+
+def test_authorized_municipality_fails_closed_without_active_grant(monkeypatch):
+    from app.routers import municipality
+
+    class Query:
+        def select(self, value):
+            return self
+
+        def eq(self, key, value):
+            return self
+
+        def limit(self, value):
+            return self
+
+        def execute(self):
+            class Result:
+                data = []
+            return Result()
+
+    class Client:
+        def table(self, name):
+            return Query()
+
+    monkeypatch.setattr(municipality, "db", lambda: Client())
+    with pytest.raises(HTTPException) as exc:
+        municipality._authorized_municipality({
+            "id": "unassigned-user",
+            "verified": True,
+            "municipality": "Municipio declarado por el usuario",
+        })
+    assert exc.value.status_code == 403
+
+
+def test_metrics_rpc_receives_only_database_authorized_municipality(monkeypatch):
+    from app.routers import municipality
+
+    captured = {}
+
+    class Rpc:
+        def execute(self):
+            class Result:
+                data = {"simulations": 0, "correct": 0, "verifications": 0,
+                        "categories": [], "modules": []}
+            return Result()
+
+    class Client:
+        def rpc(self, name, params):
+            captured["name"] = name
+            captured["params"] = params
+            return Rpc()
+
+    monkeypatch.setattr(municipality, "db", lambda: Client())
+    municipality._metrics_data("San Salvador de Jujuy", None, None)
+    assert captured["name"] == "municipality_metrics"
+    assert captured["params"]["p_municipality"] == "San Salvador de Jujuy"
+    assert captured["params"]["p_from"] is None
+    assert captured["params"]["p_to"] is None
