@@ -12,6 +12,36 @@
   if(!email||!pw){$("loginError").textContent="Ingresá email y contraseña.";$("loginSubmit").disabled=false;return}
   login(email,pw).then(function(){showMetrics();loadMetrics()}).catch(function(err){if(err.status===403)$("loginError").textContent="La cuenta todavía no está verificada. Revisá el correo de confirmación.";else $("loginError").textContent=err.status===401?"Email o contraseña incorrectos.":err.message}).then(function(){$("loginSubmit").disabled=false});
  });
+ $("showForgotPassword").addEventListener("click",function(){
+  $("recoveryEmail").value=$("email").value.trim();
+  $("loginForm").hidden=true;$("showForgotPassword").hidden=true;$("forgotPasswordForm").hidden=false;
+  $("recoveryRequestStatus").textContent="";
+ });
+ $("cancelRecovery").addEventListener("click",function(){
+  $("forgotPasswordForm").hidden=true;$("completeRecoveryForm").hidden=true;$("loginForm").hidden=false;$("showForgotPassword").hidden=false;
+ });
+ $("forgotPasswordForm").addEventListener("submit",function(e){
+  e.preventDefault();var email=$("recoveryEmail").value.trim();
+  $("recoveryRequestSubmit").disabled=true;$("recoveryRequestStatus").textContent="Enviando solicitud…";
+  window.EVApi.request("/auth/forgot-password",{method:"POST",body:{email:email}}).then(function(r){
+   $("recoveryRequestStatus").textContent=r.message||"Si la cuenta existe, recibirás un código de recuperación por correo.";
+   $("forgotPasswordForm").hidden=true;$("completeRecoveryForm").hidden=false;
+  }).catch(function(err){$("recoveryRequestStatus").textContent=err.message||"No se pudo procesar la solicitud."})
+   .then(function(){$("recoveryRequestSubmit").disabled=false});
+ });
+ $("completeRecoveryForm").addEventListener("submit",function(e){
+  e.preventDefault();var email=$("recoveryEmail").value.trim(),token=$("recoveryCode").value.trim();
+  var password=$("newPassword").value,confirmation=$("confirmNewPassword").value;
+  $("recoveryCompleteStatus").textContent="";
+  if(password!==confirmation){$("recoveryCompleteStatus").textContent="Las contraseñas no coinciden.";return}
+  $("recoveryCompleteSubmit").disabled=true;
+  window.EVApi.request("/auth/verify-recovery-otp",{method:"POST",body:{email:email,token:token,password:password}}).then(function(r){
+   $("recoveryCompleteStatus").textContent=r.message||"Contraseña actualizada. Ya podés iniciar sesión.";
+   $("completeRecoveryForm").hidden=true;$("loginForm").hidden=false;$("showForgotPassword").hidden=false;
+   $("email").value=email;$("password").value="";$("recoveryCode").value="";$("newPassword").value="";$("confirmNewPassword").value="";
+  }).catch(function(err){$("recoveryCompleteStatus").textContent=err.message||"El código no es válido o venció."})
+   .then(function(){$("recoveryCompleteSubmit").disabled=false});
+ });
  $("logout").addEventListener("click",signOut);
  function periodDates(){var v=$("period").value;if(v==="all")return null;var days=Number(v),to=new Date(),from=new Date(to.getTime()-days*86400000);return{from:from.toISOString(),to:to.toISOString()}}
  function setStatus(message){$("metricsStatus").textContent=message||""}
