@@ -60,13 +60,13 @@ def _window(from_value: Optional[datetime], to_value: Optional[datetime]):
     if (from_value is None) != (to_value is None):
         raise HTTPException(422, "Enviá from y to juntos, o ninguno para consultar todo el período.")
     if from_value is None:
-        return None, None
+        raise HTTPException(422, "Seleccioná una semana calendario completa para consultar los indicadores.")
     if from_value.tzinfo is None:
         from_value = from_value.replace(tzinfo=timezone.utc)
     if to_value.tzinfo is None:
         to_value = to_value.replace(tzinfo=timezone.utc)
-    # Only one completed UTC calendar week can be queried. This prevents
-    # arbitrary overlapping date ranges from being used for differencing attacks.
+    # Only one completed UTC calendar week can be queried. No all-time aggregate
+    # is exposed, reducing the ability to infer suppressed small groups by subtraction.
     if from_value.utcoffset() != timedelta(0) or to_value.utcoffset() != timedelta(0):
         raise HTTPException(422, "El período debe estar expresado en UTC.")
     if from_value.weekday() != 0 or to_value.weekday() != 0:
