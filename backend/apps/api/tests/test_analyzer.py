@@ -41,3 +41,18 @@ def test_suplantacion_por_correo():
     r = analyze("Correo electrónico: tu cuenta bancaria está bloqueada, verificá tu cuenta en https://banco-seguro.info")
     assert r["risk"] == "alto"
     assert r["category"] == "Correos fraudulentos"
+
+def test_job_offer_with_deposit_request_is_flagged():
+    r = analyze("Trabajo remoto: depositá $5000 de inscripción para ingresar")
+    assert r["risk"] in ("medio", "alto")
+    assert r["category"] == "Ofertas laborales falsas"
+
+
+def test_casual_money_phrase_is_not_automatically_flagged():
+    r = analyze("Te paso la plata ahora, estoy llegando")
+    assert r["risk"] == "bajo"
+
+
+def test_direct_transfer_request_is_flagged():
+    r = analyze("Transferime dinero ahora para reservar el puesto")
+    assert r["risk"] in ("medio", "alto")
