@@ -46,3 +46,29 @@ def test_certificate_refuses_missing_or_short_salt(monkeypatch):
     with pytest.raises(HTTPException) as exc:
         issue(CertIn(name="Persona de prueba"), {"id": "user-test", "verified": True})
     assert exc.value.status_code == 503
+
+from datetime import datetime, timezone
+from app.routers.municipality import _window
+
+
+def test_metrics_accept_only_one_complete_utc_calendar_week():
+    start = datetime(2026, 11, 23, tzinfo=timezone.utc)
+    end = datetime(2026, 11, 30, tzinfo=timezone.utc)
+    assert _window(start, end) == (start, end)
+
+
+@pytest.mark.parametrize("start,end", [
+    (datetime(2026, 11, 24, tzinfo=timezone.utc), datetime(2026, 12, 1, tzinfo=timezone.utc)),
+    (datetime(2026, 11, 23, tzinfo=timezone.utc), datetime(2026, 12, 7, tzinfo=timezone.utc)),
+    (datetime(2026, 11, 23, 1, tzinfo=timezone.utc), datetime(2026, 11, 30, 1, tzinfo=timezone.utc)),
+])
+def test_metrics_reject_arbitrary_or_overlapping_windows(start, end):
+    with pytest.raises(HTTPException) as exc:
+        _window(start, end)
+    assert exc.value.status_code == 422
+
+
+def test_metrics_rejects_one_sided_date_range():
+    with pytest.raises(HTTPException) as exc:
+        _window(datetime(2026, 11, 23, tzinfo=timezone.utc), None)
+    assert exc.value.status_code == 422
