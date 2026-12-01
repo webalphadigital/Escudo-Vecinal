@@ -135,6 +135,16 @@ $("vt").addEventListener("input",function(){var n=$("vt").value.length;$("vcount
 /* ---- Certificado ---- */
 function loadCert(){if(!USER)return;var c=$("certBox");api("/certificate").then(renderCert).catch(function(e){c.innerHTML=errHtml(e.message,"cert")})}
 retry.cert=loadCert;
+$("certVerifyButton").onclick=function(){
+ var code=$("certVerifyCode").value.trim().toUpperCase(),out=$("certVerifyResult");
+ if(!code){out.textContent="Ingresá el código del certificado.";return}
+ $("certVerifyButton").disabled=true;out.textContent="Consultando el registro…";
+ api("/certificate/verify/"+encodeURIComponent(code)).then(function(r){
+  if(!r.valid){out.innerHTML='<span class="fb fb-no">No encontramos un certificado válido con ese código.</span>';return}
+  var date=r.issued_at?new Date(r.issued_at).toLocaleDateString("es-AR"):"";
+  out.innerHTML='<span class="fb fb-ok"><strong>Certificado válido</strong><br>Emitido a nombre de '+esc(r.name||"Titular")+'.'+(date?' Fecha de emisión: '+esc(date)+'.':'')+' Tipo: '+esc(r.type||"participación")+'.</span>';
+ }).catch(function(e){out.textContent="No se pudo consultar el certificado: "+e.message}).then(function(){$("certVerifyButton").disabled=false});
+};
 function certCard(name,code){return'<div class="cert"><div class="cert-in"><svg class="seal-svg" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1478F0"/><stop offset="1" stop-color="#031451"/></linearGradient></defs><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="url(#cg)"/><path d="M10.5 16.5l4 4 7.5-8.5" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="eyebrow">Certificado</span><h3>Participación en Prevención Digital</h3><p>Se certifica que</p><div class="name">'+esc(name||"")+'</div><p>completó la formación de prevención de estafas digitales.</p><p>Formación en prevención de estafas digitales</p>'+(code?'<span class="code">Código: '+esc(code)+'</span>':'')+'</div></div>'}
 function renderCert(st){var c=$("certBox");st=st||{};if(st.certificate&&typeof st.certificate==="object")st=Object.assign({},st,st.certificate);
  var issued=!!pick(st,["issued","emitido","has_certificate"])||st.status==="issued",el=!!pick(st,["eligible","can_issue","unlocked","elegible"]);
