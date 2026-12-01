@@ -2,6 +2,8 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
+# CORS must allow only the explicitly configured production origin.
+
 client = TestClient(app)
 
 
