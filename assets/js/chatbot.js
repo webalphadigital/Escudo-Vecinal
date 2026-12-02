@@ -8,6 +8,7 @@
   launcher.className = "ev-chat-launcher";
   launcher.type = "button";
   launcher.textContent = "💬 Asistente Vecinal";
+  launcher.setAttribute("aria-label", "Abrir Asistente Vecinal");
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-controls", "evChatPanel");
 
