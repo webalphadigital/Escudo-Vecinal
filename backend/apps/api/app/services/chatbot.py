@@ -25,7 +25,7 @@ KNOWLEDGE = [
     (r"\b(banco|billetera|mercado pago|cuenta bancaria)\b", "Si un mensaje dice ser de tu banco o billetera, no uses teléfonos ni enlaces incluidos en ese mensaje. Abrí la aplicación oficial o buscá el canal de contacto desde una fuente confiable. Nunca compartas claves, códigos, token ni permitas acceso remoto a tu dispositivo."),
     (r"\b(premio|sorteo|gan[eé]|regalo)\b", "Los premios inesperados pueden usarse como gancho para robar datos o cobrar supuestos gastos. No pagues para reclamar un premio ni compartas códigos o datos bancarios. Verificá el sorteo en la cuenta o web oficial de la organización."),
     (r"\b(trabajo|empleo|laboral|vacante|remoto)\b", "Desconfiá de ofertas laborales que exigen pagar inscripción, comprar materiales a un contacto desconocido o entregar claves y datos bancarios. Verificá que la empresa exista y contactala por su web o perfiles oficiales. No envíes documentos sensibles antes de comprobar quién los solicita."),
-    (r"\b(paquete|correo|andreani|oca|entrega|aduana)\b", "Si recibís un aviso de paquete retenido o un pago pendiente, no uses el enlace del mensaje. Consultá el seguimiento desde la web oficial del correo o comercio, ingresando la dirección por tu cuenta. No pagues cargos inesperados desde links recibidos."),
+    (r"\b(paquete|andreani|oca|entrega|aduana)\b", "Si recibís un aviso de paquete retenido o un pago pendiente, no uses el enlace del mensaje. Consultá el seguimiento desde la web oficial del correo o comercio, ingresando la dirección por tu cuenta. No pagues cargos inesperados desde links recibidos."),
     (r"\b(denunci|estafaron|me estaf|me hack|robaron mi cuenta)\b", "Si fuiste víctima: contactá de inmediato al banco o plataforma por canales oficiales, cambiá las claves desde un dispositivo confiable, cerrá sesiones desconocidas, activá la verificación en dos pasos y guardá evidencia. Realizá la denuncia ante la autoridad competente de tu jurisdicción. No publiques datos personales ni códigos en redes."),
     (r"\b(municip|instituci[oó]n|panel|campa[nñ]a|taller)\b", "Para una institución, el asistente puede orientar sobre prevención, campañas y contenidos educativos. Los indicadores de Escudo Vecinal son agregados y están sujetos al umbral K_MIN. Este chat no consulta expedientes, cuentas, identidades ni datos privados del municipio."),
 ]
@@ -47,7 +47,8 @@ def _contains_sensitive_data(message: str) -> bool:
     patterns = (
         r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
         r"(?i)\b(?:dni|documento)\s*(?:n(?:ro|°|º)?\s*)?[:#-]?\s*\d{7,8}\b",
-        r"(?i)\b(?:cbu|cvu|alias)\s*[:#-]?\s*[\w.-]{6,30}\b",
+        r"(?i)\b(?:cbu|cvu)\s*[:#-]?\s*\d{22}\b",
+        r"(?i)\balias\s*[:#-]\s*[\w.-]{6,30}\b",
         r"(?<!\d)(?:\+?54[\s-]?)?(?:9[\s-]?)?\d{2,4}[\s-]?\d{3,4}[\s-]?\d{4}(?!\d)",
         r"(?<!\d)(?:\d[ -]?){13,18}\d(?!\d)",
     )
