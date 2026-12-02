@@ -90,6 +90,11 @@ def _ask_ai(message: str, scope: str) -> Optional[str]:
 
 
 def reply(message: str, scope: str) -> dict:
+    if _contains_sensitive_data(message):
+        return {
+            "answer": "Para proteger tu privacidad, no voy a procesar esta consulta porque parece incluir datos personales o financieros. Eliminá nombres, teléfonos, correos, DNI, CBU/CVU, tarjetas y códigos; después volvé a escribirla. Nunca compartas contraseñas ni códigos de verificación.",
+            "mode": "protected",
+        }
     answer = _knowledge_answer(message)
     if answer:
         return {"answer": answer, "mode": "verified"}
