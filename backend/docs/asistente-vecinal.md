@@ -16,7 +16,7 @@ Asistente Vecinal se muestra en `vecinos.html` y `municipios.html`. En esta prim
 
 - No se guardan mensajes, prompts ni historial del chatbot en base de datos.
 - El historial del widget existe solo en memoria del navegador y se pierde al recargar.
-- Las consultas que requieren IA se envían al proveedor configurado. La interfaz lo informa antes de enviar.
+- Las consultas que requieren IA se envían al proveedor configurado. La interfaz lo informa antes de enviar.\n- Antes de enviar a IA, el backend bloquea consultas que detecta con email, DNI, CBU/CVU/alias, teléfono o números de tarjeta. La detección es preventiva y no garantiza identificar todos los datos sensibles.
 - No enviar contraseñas, códigos OTP, tokens, datos bancarios ni información personal.
 - El endpoint limita la entrada a 1.200 caracteres y aplica 12 solicitudes por minuto por IP.
 - El límite por IP es local a una instancia del backend; si se escala a varias instancias, migrar el rate limit a un mecanismo compartido.
@@ -29,7 +29,7 @@ No se agrega una nueva variable obligatoria. Se reutilizan `ANTHROPIC_API_KEY` y
 
 ## Costos estimativos de IA
 
-Los temas cubiertos por reglas no generan llamadas al proveedor. Solo el fallback consume tokens. Como referencia ilustrativa, para una interacción de 800 tokens de entrada y 180 de salida:
+Los temas cubiertos por reglas no generan llamadas al proveedor. Solo el fallback consume tokens. Como referencia ilustrativa, para una interacción de 800 tokens de entrada y 180 de salida (tarifas publicadas por Anthropic para prompts de hasta 100K tokens):
 
 - Claude Sonnet 5.5 (USD 2/MTok entrada, USD 10/MTok salida): aproximadamente USD 0,0034 por respuesta; USD 3,40 cada 1.000 respuestas de IA.
 - Claude Haiku 5.5 (USD 0,10/MTok entrada, USD 0,50/MTok salida): aproximadamente USD 0,00017 por respuesta; USD 0,17 cada 1.000 respuestas de IA.
