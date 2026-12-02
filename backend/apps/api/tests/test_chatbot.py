@@ -32,3 +32,9 @@ def test_personal_data_is_not_forwarded_to_ai(monkeypatch):
     result = chatbot.reply("Mi correo es fabian@example.com, ¿qué hago?", "citizen")
     assert result["mode"] == "protected"
     assert "no voy a procesar" in result["answer"]
+
+
+def test_general_alias_question_is_not_blocked(monkeypatch):
+    monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: "Orientación general")
+    result = chatbot.reply("¿Qué es un alias bancario?", "citizen")
+    assert result["mode"] == "ai"
