@@ -9,7 +9,7 @@ Asistente Vecinal se muestra en `vecinos.html` y `municipios.html`. En esta prim
 1. Widget web liviano en `assets/js/chatbot.js` y `assets/css/chatbot.css`.
 2. El widget llama a `POST /api/chatbot/message` en la API FastAPI existente.
 3. El backend aplica respuestas preventivas curadas por reglas para temas frecuentes.
-4. Si no hay coincidencia, puede usar Anthropic con `ANTHROPIC_API_KEY` y `AI_MODEL`, ya utilizados por el backend.
+4. Si no hay coincidencia, puede usar Anthropic con `ANTHROPIC_API_KEY` y `CHATBOT_AI_MODEL`, sin cambiar el modelo del verificador.
 5. Si la IA no está configurada o falla, devuelve una orientación segura que invita a reformular la consulta.
 
 ## Privacidad y seguridad
@@ -17,7 +17,7 @@ Asistente Vecinal se muestra en `vecinos.html` y `municipios.html`. En esta prim
 - No se guardan mensajes, prompts ni historial del chatbot en base de datos.
 - El historial del widget existe solo en memoria del navegador y se pierde al recargar.
 - Las consultas que requieren IA se envían al proveedor configurado. La interfaz lo informa antes de enviar.
-- Antes de enviar a IA, el backend bloquea consultas que detecta con email, DNI, CBU/CVU/alias, teléfono o números de tarjeta. La detección es preventiva y no garantiza identificar todos los datos sensibles.
+- Antes de cualquier clasificación o envío a IA, el backend bloquea consultas que detecta con email, DNI, CBU/CVU/alias, teléfono o números de tarjeta. La detección es preventiva y no garantiza identificar todos los datos sensibles.
 - No enviar contraseñas, códigos OTP, tokens, datos bancarios ni información personal.
 - El endpoint limita la entrada a 1.200 caracteres y aplica 12 solicitudes por minuto por IP.
 - El límite por IP es local a una instancia del backend; si se escala a varias instancias, migrar el rate limit a un mecanismo compartido.
