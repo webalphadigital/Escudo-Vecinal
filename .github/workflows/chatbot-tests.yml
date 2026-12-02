@@ -1,4 +1,4 @@
-name: Asistente Vecinal checks
+name: Asistente Vecinal checks v2
 
 on:
   pull_request:
