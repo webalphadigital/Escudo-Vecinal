@@ -71,7 +71,7 @@ def _ask_ai(message: str, scope: str) -> Optional[str]:
                 "content-type": "application/json",
             },
             json={
-                "model": config.AI_MODEL,
+                "model": config.CHATBOT_AI_MODEL,
                 "max_tokens": 260,
                 "system": SYSTEM + "\n" + context,
                 "messages": [{
