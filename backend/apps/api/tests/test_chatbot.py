@@ -1,3 +1,6 @@
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from app.routers import chatbot as chatbot_router
 from app.services import chatbot
 
 
@@ -38,3 +41,26 @@ def test_general_alias_question_is_not_blocked(monkeypatch):
     monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: "Orientación general")
     result = chatbot.reply("¿Qué es un alias bancario?", "citizen")
     assert result["mode"] == "ai"
+
+
+def test_chatbot_http_endpoint(monkeypatch):
+    monkeypatch.setattr(chatbot_router, "reply", lambda message, scope: {"answer": "Respuesta de prueba", "mode": "verified"})
+    api = FastAPI()
+    api.include_router(chatbot_router.router)
+    response = TestClient(api).post(
+        "/api/chatbot/message",
+        json={"message": "¿Cómo puedo prevenir una estafa?", "scope": "citizen"},
+    )
+    assert response.status_code == 200
+    assert response.json()["answer"] == "Respuesta de prueba"
+    assert "no guardamos" in response.json()["notice"].lower()
+
+
+def test_chatbot_http_endpoint_rejects_oversized_message():
+    api = FastAPI()
+    api.include_router(chatbot_router.router)
+    response = TestClient(api).post(
+        "/api/chatbot/message",
+        json={"message": "x" * 1201, "scope": "citizen"},
+    )
+    assert response.status_code == 422
