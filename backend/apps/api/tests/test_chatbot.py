@@ -31,4 +31,4 @@ def test_personal_data_is_not_forwarded_to_ai(monkeypatch):
     monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: (_ for _ in ()).throw(AssertionError("Sensitive input must not reach AI")))
     result = chatbot.reply("Mi correo es fabian@example.com, ¿qué hago?", "citizen")
     assert result["mode"] == "protected"
-    assert "no voy a enviar" in result["answer"]
+    assert "no voy a procesar" in result["answer"]
