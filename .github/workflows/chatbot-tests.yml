@@ -1,9 +1,9 @@
-name: Asistente Vecinal checks v2
+name: Asistente Vecinal checks v3
 
 on:
   pull_request:
     paths:
-      - "backend/apps/api/app/services/chatbot.py"
+      - "backend/apps/api/app/core/config.py"\n      - "backend/apps/api/app/services/chatbot.py"
       - "backend/apps/api/app/routers/chatbot.py"
       - "backend/apps/api/tests/test_chatbot.py"
       - "assets/js/chatbot.js"
@@ -33,7 +33,7 @@ jobs:
           cache-dependency-path: backend/apps/api/requirements.txt
       - name: Install test dependencies
         run: python -m pip install httpx python-dotenv pytest
-      - name: Run chatbot tests
+      - name: Compile chatbot backend modules\n        run: python -m compileall -q app/core/config.py app/services/chatbot.py app/routers/chatbot.py\n      - name: Run chatbot tests
         run: python -m pytest -q tests/test_chatbot.py
       - name: Check chatbot JavaScript syntax
         working-directory: .
