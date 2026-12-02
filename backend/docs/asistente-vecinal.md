@@ -25,14 +25,14 @@ Asistente Vecinal se muestra en `vecinos.html` y `municipios.html`. En esta prim
 
 ## Configuración
 
-No se agrega una nueva variable obligatoria. Se reutilizan `ANTHROPIC_API_KEY` y `AI_MODEL` existentes. Sin clave de IA, funcionan las respuestas curadas y el fallback.
+No se agrega una nueva clave obligatoria. Se reutiliza `ANTHROPIC_API_KEY`; el chatbot tiene una variable independiente `CHATBOT_AI_MODEL`, cuyo valor predeterminado es `claude-haiku-5-5`. Así el chatbot no cambia el modelo del verificador existente (`AI_MODEL`). Sin clave de IA, funcionan las respuestas curadas y el fallback.
 
 ## Costos estimativos de IA
 
 Los temas cubiertos por reglas no generan llamadas al proveedor. Solo el fallback consume tokens. Como referencia ilustrativa, para una interacción de 800 tokens de entrada y 180 de salida (tarifas publicadas por Anthropic para prompts de hasta 100K tokens):
 
 - Claude Sonnet 5.5 (USD 2/MTok entrada, USD 10/MTok salida): aproximadamente USD 0,0034 por respuesta; USD 3,40 cada 1.000 respuestas de IA.
-- Claude Haiku 5.5 (USD 0,10/MTok entrada, USD 0,50/MTok salida): aproximadamente USD 0,00017 por respuesta; USD 0,17 cada 1.000 respuestas de IA.
+- Claude Haiku 5.5 (modelo predeterminado del chatbot; USD 0,10/MTok entrada, USD 0,50/MTok salida): aproximadamente USD 0,00017 por respuesta; USD 0,17 cada 1.000 respuestas de IA.
 
 Son cálculos orientativos, no una cotización ni un presupuesto garantizado. El consumo real depende del tamaño del prompt, la respuesta, el modelo configurado y los precios vigentes. Configurar un límite de gasto en la cuenta del proveedor antes de habilitarlo para público general.
 
