@@ -43,6 +43,17 @@ def _knowledge_answer(message: str) -> Optional[str]:
     return None
 
 
+def _contains_sensitive_data(message: str) -> bool:
+    patterns = (
+        r"\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
+        r"(?i)\\b(?:dni|documento)\\s*(?:n(?:ro|°|º)?\\s*)?[:#-]?\\s*\\d{7,8}\\b",
+        r"(?i)\\b(?:cbu|cvu|alias)\\s*[:#-]?\\s*[\\w.-]{6,30}\\b",
+        r"(?<!\\d)(?:\\+?54[\\s-]?)?(?:9[\\s-]?)?\\d{2,4}[\\s-]?\\d{3,4}[\\s-]?\\d{4}(?!\\d)",
+        r"(?<!\\d)(?:\\d[ -]?){13,18}\\d(?!\\d)",
+    )
+    return any(re.search(pattern, message, re.I) for pattern in patterns)
+
+
 def _ask_ai(message: str, scope: str) -> Optional[str]:
     if not config.AI_API_KEY:
         return None
