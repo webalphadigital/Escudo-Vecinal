@@ -23,7 +23,8 @@ RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
 RESEND_FROM = os.environ.get("RESEND_FROM", "Escudo Vecinal <onboarding@resend.dev>")
 
 AI_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
-AI_MODEL = os.environ.get("AI_MODEL", "claude-sonnet-5-5")\nCHATBOT_AI_MODEL = os.environ.get("CHATBOT_AI_MODEL", "claude-haiku-5-5")
+AI_MODEL = os.environ.get("AI_MODEL", "claude-sonnet-5-5")
+CHATBOT_AI_MODEL = os.environ.get("CHATBOT_AI_MODEL", "claude-haiku-5-5")
 
 MONAD_RPC_URL = os.environ.get("MONAD_RPC_URL", "")
 CERT_CONTRACT_ADDRESS = os.environ.get("CERT_CONTRACT_ADDRESS", "")
