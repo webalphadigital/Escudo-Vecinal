@@ -161,11 +161,11 @@ def test_refresh_rotates_and_returns_both_tokens(monkeypatch):
 
     class Auth:
         def refresh_session(self, refresh_token):
-            assert refresh_token == "old-refresh-token"
+            assert refresh_token == "old-refresh-token-123456"
             return SimpleNamespace(user=user, session=session)
 
     monkeypatch.setattr(auth, "auth_client", lambda: SimpleNamespace(auth=Auth()))
-    response = client.post("/api/auth/refresh", json={"refresh_token": "old-refresh-token"})
+    response = client.post("/api/auth/refresh", json={"refresh_token": "old-refresh-token-123456"})
 
     assert response.status_code == 200
     assert response.json()["token"] == "new-access-token"
