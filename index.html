@@ -6,6 +6,13 @@
 <title>Escudo Vecinal</title>
 <meta name="description" content="Aprendé a reconocer estafas digitales con módulos breves, simulaciones y un verificador de mensajes sospechosos. Los mensajes que escribís no se guardan.">
 <meta name="theme-color" content="#031451">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Escudo Vecinal">
+<link rel="icon" type="image/svg+xml" href="/icons/icon-192.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z' fill='%231478F0'/%3E%3Cpath d='M10.5 16.5l4 4 7.5-8.5' fill='none' stroke='%2322D3EE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -865,6 +872,7 @@ if(institutionalPortal)showView("muni");
 if(TOKEN){api("/auth/me").then(function(m){USER=normUser(m)}).catch(function(e){if(e.status===401)saveToken(null)}).then(function(){renderUser();applyGate();loadModules();if(institutionalPortal)showView("muni")})}else loadModules();
 if(/[?&]verified=(1|true)/.test(location.search)){showView("auth");authScreen("log",{note:"¡Cuenta verificada! Ya podés iniciar sesión."})}
 </script>
+  <script src="assets/js/pwa.js"></script>
   <script src="assets/js/chatbot.js"></script>
 </body>
 </html>
