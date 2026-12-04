@@ -374,6 +374,7 @@ details{margin-top:12px}
 .tip-details li{display:list-item;margin:3px 0;padding:0;background:none;border:0;list-style:disc}
 .tip-details li::before{content:none}
 </style>
+  <link rel="stylesheet" href="assets/css/chatbot.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -864,5 +865,6 @@ if(institutionalPortal)showView("muni");
 if(TOKEN){api("/auth/me").then(function(m){USER=normUser(m)}).catch(function(e){if(e.status===401)saveToken(null)}).then(function(){renderUser();applyGate();loadModules();if(institutionalPortal)showView("muni")})}else loadModules();
 if(/[?&]verified=(1|true)/.test(location.search)){showView("auth");authScreen("log",{note:"¡Cuenta verificada! Ya podés iniciar sesión."})}
 </script>
+  <script src="assets/js/chatbot.js"></script>
 </body>
 </html>
