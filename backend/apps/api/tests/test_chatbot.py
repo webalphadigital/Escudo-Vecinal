@@ -36,10 +36,12 @@ def test_personal_data_is_not_forwarded_to_ai(monkeypatch):
     assert "no voy a procesar" in result["answer"]
 
 
-def test_general_alias_question_is_not_blocked(monkeypatch):
-    monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: "Orientación general")
+def test_general_alias_question_gets_curated_educational_answer(monkeypatch):
+    monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: (_ for _ in ()).throw(AssertionError("Educational alias question must not call AI")))
     result = chatbot.reply("¿Qué es un alias bancario?", "citizen")
-    assert result["mode"] == "ai"
+    assert result["mode"] == "verified"
+    assert "identificador corto" in result["answer"]
+    assert "No es una contraseña" in result["answer"]
 
 
 @pytest.mark.parametrize(
