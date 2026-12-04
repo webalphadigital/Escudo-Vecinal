@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from ..core import config
 from ..core.deps import auth_client, db, get_current_user
 from ..core.ratelimit import limiter
-from ..schemas.schemas import EmailIn, LoginIn, RegisterIn, RecoveryOtpIn
+from ..schemas.schemas import EmailIn, LoginIn, RefreshIn, RegisterIn, RecoveryOtpIn
 from ..services.emailer import send_welcome
 
 logger = logging.getLogger(__name__)
@@ -96,6 +96,9 @@ def login(body: LoginIn):
     meta = u.user_metadata or {}
     return {
         "token": session.access_token,
+        "refresh_token": session.refresh_token,
+        "expires_at": getattr(session, "expires_at", None),
+        "expires_in": getattr(session, "expires_in", None),
         "user": {
             "id": u.id,
             "name": meta.get("name", ""),
@@ -104,6 +107,35 @@ def login(body: LoginIn):
             "verified": u.email_confirmed_at is not None,
         },
     }
+
+
+
+@router.post("/refresh", dependencies=[Depends(limiter(20, 60))])
+def refresh_session(body: RefreshIn):
+    """Exchange a Supabase refresh token and return the rotated session tokens."""
+    try:
+        result = auth_client().auth.refresh_session(body.refresh_token)
+        session = result.session
+        user = result.user
+        if not session or not session.access_token or not session.refresh_token or not user:
+            raise ValueError("Supabase refresh returned an incomplete session")
+        meta = user.user_metadata or {}
+        return {
+            "token": session.access_token,
+            "refresh_token": session.refresh_token,
+            "expires_at": getattr(session, "expires_at", None),
+            "expires_in": getattr(session, "expires_in", None),
+            "user": {
+                "id": user.id,
+                "name": meta.get("name", ""),
+                "email": user.email,
+                "municipality": meta.get("municipality", ""),
+                "verified": user.email_confirmed_at is not None,
+            },
+        }
+    except Exception as exc:
+        logger.warning("Supabase session refresh failed (%s)", type(exc).__name__)
+        raise HTTPException(401, "La sesión venció. Iniciá sesión nuevamente.")
 
 
 @router.post("/logout")
