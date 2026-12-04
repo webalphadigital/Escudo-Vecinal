@@ -113,3 +113,74 @@ def test_login_rejects_unverified_user(monkeypatch):
     })
     assert response.status_code == 403
     assert "verificada" in response.json()["message"]
+
+
+def test_login_returns_refresh_token(monkeypatch):
+    user = SimpleNamespace(
+        id="user-789",
+        email="municipio@example.com",
+        email_confirmed_at="2026-12-01T12:00:00Z",
+        user_metadata={"name": "Administración", "municipality": "Jujuy"},
+    )
+    session = SimpleNamespace(
+        access_token="access-1",
+        refresh_token="refresh-1",
+        expires_at=1790000000,
+        expires_in=3600,
+    )
+
+    class Auth:
+        def sign_in_with_password(self, data):
+            return SimpleNamespace(user=user, session=session)
+
+    monkeypatch.setattr(auth, "auth_client", lambda: SimpleNamespace(auth=Auth()))
+    response = client.post("/api/auth/login", json={
+        "email": "municipio@example.com",
+        "password": "ClaveSegura123",
+    })
+
+    assert response.status_code == 200
+    assert response.json()["token"] == "access-1"
+    assert response.json()["refresh_token"] == "refresh-1"
+    assert response.json()["expires_in"] == 3600
+
+
+def test_refresh_rotates_and_returns_both_tokens(monkeypatch):
+    user = SimpleNamespace(
+        id="user-123",
+        email="municipio@example.com",
+        email_confirmed_at="2026-12-01T12:00:00Z",
+        user_metadata={"name": "Administración", "municipality": "Jujuy"},
+    )
+    session = SimpleNamespace(
+        access_token="new-access-token",
+        refresh_token="new-refresh-token",
+        expires_at=1790000000,
+        expires_in=3600,
+    )
+
+    class Auth:
+        def refresh_session(self, refresh_token):
+            assert refresh_token == "old-refresh-token-123456"
+            return SimpleNamespace(user=user, session=session)
+
+    monkeypatch.setattr(auth, "auth_client", lambda: SimpleNamespace(auth=Auth()))
+    response = client.post("/api/auth/refresh", json={"refresh_token": "old-refresh-token-123456"})
+
+    assert response.status_code == 200
+    assert response.json()["token"] == "new-access-token"
+    assert response.json()["refresh_token"] == "new-refresh-token"
+    assert response.json()["user"]["verified"] is True
+
+
+def test_refresh_rejects_invalid_refresh_token_without_leaking_provider_error(monkeypatch):
+    class Auth:
+        def refresh_session(self, refresh_token):
+            raise RuntimeError("sensitive provider response")
+
+    monkeypatch.setattr(auth, "auth_client", lambda: SimpleNamespace(auth=Auth()))
+    response = client.post("/api/auth/refresh", json={"refresh_token": "x" * 30})
+
+    assert response.status_code == 401
+    assert response.json()["message"] == "La sesión venció. Iniciá sesión nuevamente."
+    assert "sensitive" not in response.text

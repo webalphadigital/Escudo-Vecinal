@@ -15,6 +15,10 @@ class LoginIn(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class RefreshIn(BaseModel):
+    refresh_token: str = Field(min_length=20, max_length=4096)
+
+
 class EmailIn(BaseModel):
     email: EmailStr
 

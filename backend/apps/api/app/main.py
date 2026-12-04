@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .core import config
-from .routers import analyze, auth, certificate, modules, municipality, simulations
+from .routers import analyze, auth, certificate, chatbot, modules, municipality, simulations
 
 app = FastAPI(title="Escudo Vecinal API")
 
@@ -29,7 +29,7 @@ async def validation_error(request, exc):
     return JSONResponse({"message": "Datos inválidos. Revisá los campos enviados."}, status_code=422)
 
 
-for r in (auth, analyze, modules, simulations, certificate, municipality):
+for r in (auth, analyze, modules, simulations, certificate, municipality, chatbot):
     app.include_router(r.router)
 
 
