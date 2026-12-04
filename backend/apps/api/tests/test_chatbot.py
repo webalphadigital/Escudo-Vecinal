@@ -1,3 +1,5 @@
+import pytest
+
 from app.services import chatbot
 
 
@@ -38,3 +40,33 @@ def test_general_alias_question_is_not_blocked(monkeypatch):
     monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: "Orientación general")
     result = chatbot.reply("¿Qué es un alias bancario?", "citizen")
     assert result["mode"] == "ai"
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("Me llegó un WhatsApp que dice que gané un premio", "premio"),
+        ("Me ofrecen trabajo y me piden pagar para entrar", "inscripción"),
+        ("Me llegó un aviso de paquete retenido con un enlace para pagar", "paquete"),
+        ("Ya transferí plata a una persona que me estafó", "transferiste"),
+        ("Me llegó un código que no pedí", "No compartas"),
+        ("¿Cómo puedo saber si el enlace del banco es verdadero?", "No abras enlaces"),
+    ],
+)
+def test_common_natural_questions_receive_curated_guidance(monkeypatch, message, expected):
+    monkeypatch.setattr(
+        chatbot,
+        "_ask_ai",
+        lambda message, scope: (_ for _ in ()).throw(AssertionError("Known intents must not call AI")),
+    )
+    result = chatbot.reply(message, "citizen")
+    assert result["mode"] == "verified"
+    assert expected.lower() in result["answer"].lower()
+
+
+def test_fallback_invites_natural_language_without_forcing_categories(monkeypatch):
+    monkeypatch.setattr(chatbot, "_ask_ai", lambda message, scope: None)
+    result = chatbot.reply("Tengo una duda que no está contemplada", "citizen")
+    assert result["mode"] == "fallback"
+    assert "con tus propias palabras" in result["answer"]
+    assert "Reformulá tu consulta con alguno de esos temas" not in result["answer"]
