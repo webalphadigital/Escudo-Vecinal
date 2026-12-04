@@ -6,6 +6,13 @@
 <title>Escudo Vecinal</title>
 <meta name="description" content="Aprendé a reconocer estafas digitales con módulos breves, simulaciones y un verificador de mensajes sospechosos. Los mensajes que escribís no se guardan.">
 <meta name="theme-color" content="#031451">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Escudo Vecinal">
+<link rel="icon" type="image/svg+xml" href="/icons/icon-192.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z' fill='%231478F0'/%3E%3Cpath d='M10.5 16.5l4 4 7.5-8.5' fill='none' stroke='%2322D3EE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -374,6 +381,7 @@ details{margin-top:12px}
 .tip-details li{display:list-item;margin:3px 0;padding:0;background:none;border:0;list-style:disc}
 .tip-details li::before{content:none}
 </style>
+  <link rel="stylesheet" href="assets/css/chatbot.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -625,21 +633,39 @@ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return
 function pick(o,ks){if(!o)return;for(var i=0;i<ks.length;i++)if(o[ks[i]]!=null)return o[ks[i]]}
 function arr(x,ks){return Array.isArray(x)?x:(pick(x,ks)||[])}
 function fmt(v){return Number(v).toLocaleString("es-AR")}
-var TOKEN=null,USER=null,certIssued=false;
+var TOKEN=null,REFRESH_TOKEN=null,USER=null,certIssued=false;
 var CAMPAIGN_CODE=(new URLSearchParams(location.search).get("c")||"").trim().slice(0,100);
 function campaignQuery(){return CAMPAIGN_CODE?"?campaign="+encodeURIComponent(CAMPAIGN_CODE):""}
 function campaignBody(extra){var d=extra||{};if(CAMPAIGN_CODE)d.campaign_code=CAMPAIGN_CODE;return JSON.stringify(d)}
 
-try{TOKEN=localStorage.getItem("ev_token")}catch(e){}
-function saveToken(t){TOKEN=t;try{t?localStorage.setItem("ev_token",t):localStorage.removeItem("ev_token")}catch(e){}}
-function api(path,opt){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},10000);
- opt=opt||{};opt.signal=ctl.signal;opt.headers={};if(opt.body)opt.headers["Content-Type"]="application/json";if(TOKEN)opt.headers["Authorization"]="Bearer "+TOKEN;
- return fetch(API+path,opt).then(function(r){clearTimeout(tm);
+try{TOKEN=localStorage.getItem("ev_token");REFRESH_TOKEN=localStorage.getItem("ev_refresh_token")}catch(e){}
+function saveSession(access,refresh){
+ TOKEN=access||null;REFRESH_TOKEN=refresh||null;
+ try{if(TOKEN)localStorage.setItem("ev_token",TOKEN);else localStorage.removeItem("ev_token");
+  if(REFRESH_TOKEN)localStorage.setItem("ev_refresh_token",REFRESH_TOKEN);else localStorage.removeItem("ev_refresh_token")}catch(e){}
+}
+function saveToken(t){saveSession(t,null)}
+function refreshSession(){
+ if(!REFRESH_TOKEN)return Promise.reject(new Error("No hay una sesión renovable"));
+ return fetch(API+"/auth/refresh",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({refresh_token:REFRESH_TOKEN})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!d.token||!d.refresh_token)throw new Error("No se pudo renovar la sesión");saveSession(d.token,d.refresh_token);if(d.user)USER=normUser(d);return d})});
+}
+function api(path,opt){
+ opt=opt||{};var retried=!!opt._sessionRetried,request={method:opt.method||"GET",headers:{},signal:null};
+ if(opt.body){request.body=opt.body;request.headers["Content-Type"]="application/json"}
+ if(TOKEN)request.headers["Authorization"]="Bearer "+TOKEN;
+ var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},10000);request.signal=ctl.signal;
+ return fetch(API+path,request).then(function(r){clearTimeout(tm);
+  if(r.status===401&&TOKEN&&REFRESH_TOKEN&&!retried&&path!=="/auth/refresh"){
+   return refreshSession().then(function(){var retryOpt={method:opt.method||"GET",body:opt.body,_sessionRetried:true};return api(path,retryOpt)})
+    .catch(function(){if(USER)endSession(true);var expired=new Error("La sesión venció. Iniciá sesión nuevamente.");expired.status=401;throw expired});
+  }
   if(!r.ok)return r.json().catch(function(){return{}}).then(function(bd){
    var m=pick(bd,["message","error"])||(typeof bd.detail==="string"?bd.detail:"");var e=new Error(m||"El servidor respondió con error "+r.status);e.status=r.status;
    if(r.status===401&&USER)endSession(true);throw e});
-  return r.status===204?{}:r.json().catch(function(){return{}})},
- function(e){clearTimeout(tm);throw new Error(e&&e.name==="AbortError"?"El servidor tardó demasiado en responder":"No hay conexión con el servidor")})}
+  return r.status===204?{}:r.json().catch(function(){return{}})
+ },function(e){clearTimeout(tm);throw new Error(e&&e.name==="AbortError"?"El servidor tardó demasiado en responder":"No hay conexión con el servidor")})
+}
 var retry={};
 function errHtml(msg,id){return'<div class="err"><p>'+esc(msg)+'</p><button class="btn ghost" data-retry="'+id+'">Reintentar</button></div>'}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-retry]");if(b&&retry[b.dataset.retry])retry[b.dataset.retry]()});
@@ -842,7 +868,7 @@ function authScreen(n,o){o=o||{};var b=$("aBody");
  $("fLog").onsubmit=function(ev){ev.preventDefault();var email=$("le").value.trim(),pw=$("lp").value;
   if(!email||!pw){setErr("Ingresá tu email y tu contraseña.");return}
   setErr("");$("aGo").disabled=true;
-  api("/auth/login",{method:"POST",body:JSON.stringify({email:email,password:pw})}).then(function(r){var t=pick(r,["token","access_token"]);if(!t)throw new Error("El servidor no devolvió una sesión");saveToken(t);
+  api("/auth/login",{method:"POST",body:JSON.stringify({email:email,password:pw})}).then(function(r){var t=pick(r,["token","access_token"]),rt=pick(r,["refresh_token"]);if(!t)throw new Error("El servidor no devolvió una sesión");saveSession(t,rt);
    if(r.user){USER=normUser(r);return}return api("/auth/me").then(function(m){USER=normUser(m)})}).then(function(){renderUser();applyGate();loadModules();showView(new URLSearchParams(location.search).get("portal")==="municipio"?"muni":"vecino")}).catch(function(x){
    if(!USER)saveToken(null);$("aGo").disabled=false;
    if(x.status===403||/verific|confirm/i.test(x.message)){pendEmail=email;authScreen("check",{message:"Tu cuenta todavía no está verificada. Revisá tu email o pedí que te lo reenviemos."})}
@@ -860,9 +886,19 @@ document.addEventListener("click",function(e){var a=e.target.closest("[data-go]"
  setTimeout(function(){if(id==="top"){window.scrollTo({top:0,behavior:"smooth"});return}var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},40)});
 renderUser();applyGate();loadSims();
 var institutionalPortal=new URLSearchParams(location.search).get("portal")==="municipio";
-if(institutionalPortal)showView("muni");
-if(TOKEN){api("/auth/me").then(function(m){USER=normUser(m)}).catch(function(e){if(e.status===401)saveToken(null)}).then(function(){renderUser();applyGate();loadModules();if(institutionalPortal)showView("muni")})}else loadModules();
+if(institutionalPortal&&!TOKEN){showView("auth");authScreen("log",{note:"Ingresá con tu cuenta institucional para consultar las métricas."})}
+if(TOKEN){
+ api("/auth/me").then(function(m){USER=normUser(m)}).then(function(){
+  renderUser();applyGate();loadModules();if(institutionalPortal)showView("muni")
+ }).catch(function(e){
+  if(e.status===401)saveToken(null);
+  renderUser();applyGate();loadModules();
+  if(institutionalPortal){showView("auth");authScreen("log",{note:e.status===401?"Tu sesión venció. Iniciá sesión nuevamente para consultar las métricas.":"No pudimos validar tu sesión. Iniciá sesión nuevamente."})}
+ })
+}else loadModules();
 if(/[?&]verified=(1|true)/.test(location.search)){showView("auth");authScreen("log",{note:"¡Cuenta verificada! Ya podés iniciar sesión."})}
 </script>
+  <script src="assets/js/pwa.js"></script>
+  <script src="assets/js/chatbot.js"></script>
 </body>
 </html>
