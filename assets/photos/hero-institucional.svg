@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+<title id="title">Prevención digital institucional</title><desc id="desc">Edificio público, personas, escudo de protección e indicadores agregados conectados.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1B55B6"/><stop offset="1" stop-color="#06215F"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A9E9F7"/><stop offset="1" stop-color="#4A9DEB"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#00133E" flood-opacity=".28"/></filter></defs>
+<rect x="10" y="10" width="620" height="460" rx="34" fill="url(#bg)"/>
+<circle cx="520" cy="94" r="64" fill="#27C7E6" opacity=".12"/><circle cx="100" cy="390" r="90" fill="#8CB7FF" opacity=".1"/>
+<g filter="url(#shadow)">
+<rect x="64" y="126" width="280" height="244" rx="18" fill="#F4F8FF"/>
+<path d="M48 140 204 62l156 78H48Z" fill="#B9D7FA"/>
+<rect x="92" y="164" width="224" height="14" rx="7" fill="#D3E3F8"/>
+<g fill="#7DB7E9"><rect x="94" y="198" width="42" height="48" rx="7"/><rect x="151" y="198" width="42" height="48" rx="7"/><rect x="208" y="198" width="42" height="48" rx="7"/><rect x="265" y="198" width="42" height="48" rx="7"/></g>
+<rect x="176" y="278" width="56" height="92" rx="8" fill="#0B4E9B"/><path d="M204 286v84" stroke="#8EDFF1" stroke-width="3"/>
+<path d="M78 370h252" stroke="#B7CDE9" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g filter="url(#shadow)"><rect x="386" y="68" width="190" height="132" rx="18" fill="#FFFFFF"/><path d="M410 162v-34h22v34m14 0v-52h22v52m14 0v-22h22v22" fill="none" stroke="#1478F0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 178h144" stroke="#DCE8F8" stroke-width="7" stroke-linecap="round"/><circle cx="548" cy="91" r="11" fill="#20B98B"/></g>
+<g filter="url(#shadow)"><path d="M476 234 555 260v58c0 54-34 86-79 108-45-22-79-54-79-108v-58l79-26Z" fill="#FFFFFF"/><path d="m440 319 25 25 49-56" fill="none" stroke="#0F9D6E" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g><circle cx="116" cy="414" r="24" fill="#F4B98D"/><path d="M77 466c3-34 18-51 39-51s36 17 39 51" fill="#22C3E6"/><circle cx="190" cy="420" r="21" fill="#D9956B"/><path d="M155 466c3-29 16-44 35-44s32 15 35 44" fill="#8DB6FF"/><circle cx="264" cy="414" r="24" fill="#E8B58D"/><path d="M225 466c3-34 18-51 39-51s36 17 39 51" fill="#0F9D6E"/></g>
+<path d="M348 106c20-19 37-26 57-25" stroke="#6FE4F3" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 10" fill="none"/>
+</svg>
