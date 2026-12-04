@@ -53,6 +53,11 @@ def test_general_alias_question_gets_curated_educational_answer(monkeypatch):
         ("Ya transferí plata a una persona que me estafó", "transferiste"),
         ("Me llegó un código que no pedí", "No compartas"),
         ("¿Cómo puedo saber si el enlace del banco es verdadero?", "No abras enlaces"),
+        ("¿Cómo uso la app?", "Para empezar en Escudo Vecinal"),
+        ("¿Cómo entro a los módulos?", "Módulos de 5 minutos"),
+        ("Quiero practicar con mensajes simulados", "Practica con mensajes simulados"),
+        ("¿Cómo funciona el verificador?", "Verificador de mensajes"),
+        ("¿Necesito registrarme para guardar mi progreso?", "La cuenta es opcional"),
     ],
 )
 def test_common_natural_questions_receive_curated_guidance(monkeypatch, message, expected):
