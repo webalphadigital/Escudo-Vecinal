@@ -96,7 +96,7 @@ def login(body: LoginIn):
     meta = u.user_metadata or {}
     return {
         "token": session.access_token,
-        "refresh_token": session.refresh_token,
+        "refresh_token": getattr(session, "refresh_token", None),
         "expires_at": getattr(session, "expires_at", None),
         "expires_in": getattr(session, "expires_in", None),
         "user": {
